@@ -383,24 +383,31 @@ function setView(u) {
   </div>`;
 }
 
+function buildSession(u, id) {
+  const l = LESSONS.find(ll => ll.id === id) || LESSONS.find(ll => !(u.done || []).includes(ll.id)) || LESSONS[0];
+  const q = (k, w) => ({ k, w: w[0] });
+  const rev = due().slice(0, 6).map(w => ({ k: "rev", w }));
+  const steps = [
+    ...rev,
+    ...l.w.slice(0, 3).map(w => q("learn", w)),
+    ...l.w.slice(0, 3).map(w => q("pick", w)),
+    ...l.w.slice(3).map(w => q("learn", w)),
+    ...l.w.slice(3).map(w => q("listen", w)),
+    { k: "talk" },
+    ...mix(l.w).slice(0, 3).map(w => q("write", w)),
+    ...mix(l.w).map(w => q("exam", w))
+  ];
+  u.s = { v: 2, id: l.id, i: 0, steps, miss: [], ex: [] };
+  save();
+}
+
 function start(id) {
   const u = me();
-  if (!u.s || id) {
-    const l = LESSONS.find(ll => ll.id === id) || LESSONS.find(ll => !u.done.includes(ll.id)) || LESSONS[0];
-    const q = (k, w) => ({ k, w: w[0] });
-    const rev = due().slice(0, 6).map(w => ({ k: "rev", w }));
-    const steps = [
-      ...rev,
-      ...l.w.slice(0, 3).map(w => q("learn", w)),
-      ...l.w.slice(0, 3).map(w => q("pick", w)),
-      ...l.w.slice(3).map(w => q("learn", w)),
-      ...l.w.slice(3).map(w => q("listen", w)),
-      { k: "talk" },
-      ...mix(l.w).slice(0, 3).map(w => q("write", w)),
-      ...mix(l.w).map(w => q("exam", w))
-    ];
-    u.s = { v: 2, id: l.id, i: 0, steps, miss: [], ex: [] };
-    save();
+  const s = u.s;
+  const invalid = !s || !Array.isArray(s.steps) || !s.steps.length ||
+    !s.steps.every(st => st && (st.k === "talk" || curW(st.w)));
+  if (invalid || id) {
+    buildSession(u, id);
   }
   room();
 }
@@ -422,6 +429,10 @@ function room() {
 
   if (!st) return finishLesson();
   const w = st.w && curW(st.w);
+  if (st.k !== "talk" && !w) {
+    buildSession(me(), s.id);
+    return room();
+  }
   const nx = `<button class="p full" style="margin-top:12px" onclick="nextStep()">${t("next")}</button>`;
   const setB = (msg, html) => { $("talk").textContent = msg; $("board").innerHTML = html; };
 
@@ -489,7 +500,7 @@ function finishLesson() {
   }
   $("talk").textContent = score === s.ex.length ? "ممتاز! قربتي لألمانيا." : "مزيان! الغلط كيعلم.";
   $("board").innerHTML = `<h2>${esc(curL().t)}: ${score}/${s.ex.length}</h2>
-    ${s.ex.map(x => `<div>${x.ok ? "✓" : "✗"} <bdi>${esc(x.w)}</bdi> = ${esc(curW(x.w)[1])}</div>`).join("")}
+    ${s.ex.map(x => { const ww = curW(x.w); return `<div>${x.ok ? "✓" : "✗"} <bdi>${esc(x.w)}</bdi> = ${esc(ww ? ww[1] : "")}</div>`; }).join("")}
     <p style="margin-top:10px">للمراجعة: ${esc(s.miss.join("، ") || "والو")}</p>
     <button class="p full" onclick="me().s=null;save();show('home')">رجع للرئيسية</button>`;
 }
