@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الطريق إلى ألمانيا</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json?v=7">
+<link rel="apple-touch-icon" href="icon.JPEG?v=7">
 <meta name="apple-mobile-web-app-title" content="الطريق إلى ألمانيا">
 <meta name="theme-color" content="#DD0000">
 <style>
@@ -79,7 +79,7 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 <header id="hdr" class="hide">
   <div class="hdr-top">
     <div class="brand">
-      <img class="badge" src="icon.png" alt="الطريق إلى ألمانيا">
+      <svg class="badge" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ألمانيا"><rect width="3" height="2" fill="#FFCE00"/><rect width="3" height="1.333" fill="#DD0000"/><rect width="3" height="0.667" fill="#000000"/></svg>
       <div>
         <b style="font-size:15px">الطريق إلى ألمانيا</b>
         <div class="mu" style="font-size:11px">Weg nach Deutschland</div>
@@ -204,7 +204,7 @@ function say(x) {
 function loginView() {
   $("hdr").classList.add("hide");
   $("app").innerHTML = `<div class="card" style="text-align:center;margin-top:60px;padding:28px 18px">
-    <img class="badge" src="icon.png" alt="الطريق إلى ألمانيا" style="display:inline-block;width:72px;height:72px;margin-bottom:12px">
+    <svg class="badge" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;width:72px;height:48px;margin-bottom:12px" role="img" aria-label="ألمانيا"><rect width="3" height="2" fill="#FFCE00"/><rect width="3" height="1.333" fill="#DD0000"/><rect width="3" height="0.667" fill="#000000"/></svg>
     <h1>الطريق إلى ألمانيا</h1>
     <p class="mu">Weg nach Deutschland · A1 → C2</p>
     <button class="p full" style="margin-top:16px;padding:14px" onclick="enter()">دخول بـ Google</button>
