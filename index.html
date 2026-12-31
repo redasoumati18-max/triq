@@ -344,8 +344,23 @@ function filterW(v) {
   });
 }
 
-function setView(u) {
+function libraryCard(u) {
+  const doneLessons = LESSONS.filter(l => (u.done || []).includes(l.id));
+  const body = doneLessons.length
+    ? doneLessons.map(l => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
+        <div><b>${esc(l.t)}</b><div class="mu">${l.w.length} كلمات</div></div>
+        <button onclick="start('${esc(l.id)}')">مراجعة</button>
+      </div>`).join("")
+    : `<div class="mu">مازال ما كملتي حتى درس.</div>`;
   return `<div class="card">
+    <div class="row"><h2>📚 المكتبة</h2><span class="pill">${doneLessons.length}/${LESSONS.length}</span></div>
+    ${body}
+  </div>`;
+}
+
+function setView(u) {
+  return `${libraryCard(u)}
+  <div class="card">
     <h2>${t("lang")}</h2>
     <select class="full" onchange="me().lang=this.value;save();show('set')">
       ${[["da","الدارجة"],["ar","العربية الفصحى"],["de","Deutsch"]].map(([v,n]) => `<option value="${v}" ${(u.lang||"da")===v?"selected":""}>${n}</option>`).join("")}
