@@ -9,23 +9,6 @@ TR.push(...`مبيان الأداء|مبيان الأداء|Performance|Leistung
 عادي|عادي|Normal|Normal
 سريع|سريع|Fast|Schnell
 بدا من هنا ▶|ابدأ من هنا ▶|Start here ▶|Hier starten ▶`.split("\n").map(r=>r.split("|")));
-document.head.insertAdjacentHTML("beforeend",`<style>
-:root{--bg:#F4F7F6;--card:#fff;--ink:#0F172A;--mu:#64748B;--ac:#10B981;--line:#DCE5E2;--ok:#10B981;--no:#F43F5E;--sf:#EEF2F1}
-[data-theme=dark]{--bg:#0B1120;--card:#131C31;--ink:#F8FAFC;--mu:#94A3B8;--line:#263349;--sf:#1E293B}
-body{padding:0 0 30px}main{max-width:460px;padding:0 14px;display:flex;flex-direction:column}
-#hdr{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 14px 6px;display:flex;justify-content:space-between;align-items:center;max-width:460px;margin:auto}
-.lock #hdr{display:none}.lock main{padding-top:calc(env(safe-area-inset-top) + 10px)}
-.badge{background:linear-gradient(135deg,#34D399,#059669);color:#fff;font-weight:900;border-radius:12px;padding:9px;margin-inline-end:8px}
-main nav{order:-1;position:sticky;top:calc(env(safe-area-inset-top) + 62px);z-index:19;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:4px;gap:3px;margin:4px 0}
-main nav button{padding:8px 0;font-size:12px;font-weight:800;background:transparent;border-radius:10px}
-main nav button[style*="--ac"]{background:var(--ac);color:#fff!important}
-.card{border-radius:20px;box-shadow:0 8px 24px -14px #0008}.row>.card{background:var(--sf)}
-button{border-radius:12px;background:var(--sf)}
-.p{background:linear-gradient(#34D399,#10B981);border-color:#059669;box-shadow:0 4px 0 #059669;font-weight:900}
-.seg{display:flex;gap:4px}.seg button{flex:1;padding:6px;font-size:12px}
-.pill{background:var(--sf);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
-</style>`);
-document.body.insertAdjacentHTML("afterbegin",`<header id="hdr"><div style="display:flex;align-items:center"><span class="badge">DE</span><div><b>الطريق إلى ألمانيا</b><div class="mu" style="font-size:11px">Weg nach Deutschland</div></div></div><div><span class="pill" id="hst"></span> <button onclick="theme()">🌓</button></div></header>`);
 let RG="w",CM=0;
 const mins=(u,from,to)=>{let n=0;for(let i=from;i<to;i++)n+=(u.time||{})[plus(-i)]||0;return Math.round(n/60)};
 function perf(){const N=RG=="y"?12:RG=="m"?4:7,size=RG=="y"?30:RG=="m"?7:1,S=D.u.map(u=>[...Array(N)].map((_,i)=>mins(u,(N-1-i)*size,(N-i)*size))),max=Math.max(10,...S.flat());
@@ -44,4 +27,4 @@ function filterW(v){QW=v;document.querySelectorAll("[data-s]").forEach(r=>r.styl
 words=()=>{const u=me(),on=(f,w)=>(u[f]||[]).includes(w)?"var(--ac)":"var(--sf)";setTimeout(()=>filterW(QW),0);
  return `<div id="stay"><input class="full" style="width:100%" placeholder="🔍 ${LG()>1?"Search / Suchen":"قلب على كلمة..."}" value="${QW.replace(/"/g,"")}" oninput="filterW(this.value)"><button class="p full" onclick="flash()">بطاقات المراجعة</button><div class="card">${allW.map((w,i)=>`<div class="row" data-s="${norm(w[0]+" "+w[1])}"><span><b class="l">${w[0]}</b> ${PL[w[0]]?`<bdi class="mu">(die ${PL[w[0]]})</bdi>`:""}<br><span class="mu">${w[1]}</span></span><span style="white-space:nowrap"><button onclick="say(allW[${i}][0])">🔊</button> <button style="background:${on("fav",w[0])}" onclick="mark('fav',${i})">⭐</button> <button style="background:${on("hard",w[0])}" onclick="mark('hard',${i})">🔥</button></span></div>`).join("")}</div></div>`};
 say=x=>{if(!window.speechSynthesis)return;const s=speechSynthesis,u=new SpeechSynthesisUtterance(x),v=s.getVoices().filter(v=>v.lang.startsWith("de"));u.lang="de-DE";u.voice=v.find(v=>/premium|enhanced/i.test(v.name+v.voiceURI))||v.find(v=>/anna|petra|markus/i.test(v.name))||v[0]||null;u.rate=me()?.rate||.85;s.cancel();s.speak(u)};
-const showD=show;show=p=>{showD(p);$("hst").textContent="🔥 "+streak();if(p=="set")add(card("سرعة النطق",`<div class="seg">${[[.65,"بطيء"],[.85,"عادي"],[1,"سريع"]].map(([r,n])=>`<button class="${(me().rate||.85)==r?"p":""}" onclick="me().rate=${r};save();show('set');say('Guten Morgen!')">${n}</button>`).join("")}</div>`))};
+const showD=show;show=p=>{showD(p);if(p=="set")add(card("سرعة النطق",`<div class="seg">${[[.65,"بطيء"],[.85,"عادي"],[1,"سريع"]].map(([r,n])=>`<button class="${(me().rate||.85)==r?"p":""}" onclick="me().rate=${r};save();show('set');say('Guten Morgen!')">${n}</button>`).join("")}</div>`))};
