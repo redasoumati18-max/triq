@@ -3,448 +3,650 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الطريق إلى ألمانيا — Weg nach Deutschland</title>
+<title>الطريق إلى ألمانيا</title>
+<link rel="manifest" href="manifest.json?v=7">
+<link rel="apple-touch-icon" href="icon.JPEG?v=7">
+<meta name="apple-mobile-web-app-title" content="الطريق إلى ألمانيا">
+<meta name="theme-color" content="#DD0000">
 <style>
-  :root {
-    --bg: #0D0D0F;
-    --card: #16161A;
-    --sf: #212126;
-    --ink: #F5F5F5;
-    --mu: #A1A1AA;
-    --ac: #DD0000;
-    --gold: #FFCE00;
-    --green: #22C55E;
-    --line: #2E2E36;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    padding: 0 0 40px;
-  }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .flag-badge {
-    width: 34px;
-    height: 24px;
-    border-radius: 5px;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.2);
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-  }
-  .title h1 { font-size: 16px; margin: 0; line-height: 1.25; }
-  .title p { font-size: 11px; color: var(--mu); margin: 2px 0 0; }
-  .prog-pill {
-    background: var(--sf);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--gold);
-    white-space: nowrap;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 12px;
-    margin-bottom: 12px;
-  }
-  .map-box {
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid #2b3a4a;
-    background: #1a3f5c;
-  }
-  svg.map-svg { display: block; width: 100%; height: auto; }
-  .slider-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--mu);
-  }
-  input[type="range"] { flex: 1; accent-color: var(--ac); }
-  .chips {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 4px 0 2px;
-    margin-top: 8px;
-    scrollbar-width: none;
-  }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto;
-    border: 1px solid var(--line);
-    background: var(--sf);
-    color: var(--ink);
-    font: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 10px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .chip.done { border-color: var(--green); color: #86efac; }
-  .chip.active { background: var(--ac); border-color: var(--ac); color: #fff; }
-  .levels { display: flex; flex-direction: column; gap: 8px; }
-  .lvl-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: var(--sf);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 11px 12px;
-    cursor: pointer;
-    transition: border-color .15s;
-  }
-  .lvl-card.done { border-color: rgba(34,197,94,0.55); }
-  .lvl-card.active { border-color: var(--gold); }
-  .lvl-info h3 { margin: 0; font-size: 14px; }
-  .lvl-info p { margin: 2px 0 0; font-size: 11.5px; color: var(--mu); }
-  .lvl-badge {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: #16161A;
-    color: var(--mu);
-    white-space: nowrap;
-  }
-  .lvl-card.done .lvl-badge { background: rgba(34,197,94,0.18); color: #86efac; }
-  .modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
-  }
-  .modal-bg.open { display: flex; }
-  .modal {
-    width: 100%;
-    max-width: 440px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px;
-  }
-  .modal h2 { margin: 0 0 6px; font-size: 17px; }
-  .modal .sub { color: var(--mu); font-size: 12.5px; margin: 0 0 12px; }
-  .lesson-list { margin: 0 0 14px; padding: 0 18px 0 0; font-size: 13px; line-height: 1.7; }
-  .modal-actions { display: flex; gap: 8px; }
-  .btn {
-    flex: 1;
-    border: 0;
-    border-radius: 12px;
-    padding: 10px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .btn-primary { background: var(--green); color: #06210f; }
-  .btn-secondary { background: var(--sf); color: var(--ink); border: 1px solid var(--line); }
-  @keyframes waveMove {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(18px); }
-  }
-  @keyframes ferrySail {
-    0%, 100% { transform: translate(0px, 0px); }
-    50% { transform: translate(6px, -4px); }
-  }
-  .waves { animation: waveMove 4s ease-in-out infinite alternate; }
-  .ferry { animation: ferrySail 3.6s ease-in-out infinite; }
+:root{
+  --bg:#F7F6F2;--card:#FFFFFF;--sf:#EFECE6;--ink:#111111;--mu:#5C5C5C;
+  --ac:#DD0000;--ac2:#A80000;--gold:#FFCE00;--gold2:#D9A400;--line:#DEDAD0;--ok:#D9A400;--no:#B91C1C;--warn:#FFCE00;
+}
+[data-theme="dark"]{
+  --bg:#0D0D0F;--card:#16161A;--sf:#212126;--ink:#F5F5F5;--mu:#A1A1AA;
+  --ac:#DD0000;--ac2:#990000;--gold:#FFCE00;--gold2:#D9A400;--line:#2E2E36;--ok:#FFCE00;--no:#EF4444;--warn:#FFCE00;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding:0 0 36px;line-height:1.5}
+#hdr{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;max-width:520px;margin:auto}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px}
+.badge{width:40px;height:40px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+nav{display:flex;gap:4px;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:10px}
+nav button{flex:1;border:0;margin:0;padding:8px 2px;font-size:12px;font-weight:800;background:transparent;color:var(--mu);border-radius:10px;cursor:pointer}
+nav button.active{background:var(--ac);color:#fff}
+main{max-width:520px;margin:auto;padding:12px 14px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 24px -16px rgba(0,0,0,.45)}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
+button,input,select,textarea{font:inherit;border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
+button{margin:3px 0;cursor:pointer;font-weight:700}
+.p{background:linear-gradient(#E60000,#B30000);border-color:var(--ac2);color:#fff;font-weight:900;box-shadow:0 3px 0 var(--ac2)}
+.p:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ac2)}
+.full{display:block;width:100%}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.row>.stat{flex:1;text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:10px 6px}
+.bar{height:9px;background:var(--sf);border-radius:9px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#DD0000,#FFCE00);transition:width .3s}
+.pill{background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+.seg{display:flex;gap:4px;margin:6px 0}.seg button{flex:1;padding:7px;font-size:12px}
+.seg button.active{background:var(--ac);border-color:var(--ac2);color:#fff}
+.board{background:#18181B;color:#F5F5F5;border:5px solid var(--ac);border-radius:18px;padding:18px;text-align:center;min-height:280px}
+.board button{background:#F3F7F0;color:#0F172A;border-color:#CBD5E1}
+.board button.p{background:linear-gradient(#E60000,#B30000);color:#fff;border-color:var(--ac2);box-shadow:0 3px 0 var(--ac2)}
+.board input{width:100%;background:#fff;color:#0F172A;text-align:center;margin:8px 0}
+.de{font-size:28px;font-weight:800;direction:ltr;margin:6px 0}
+.l{direction:ltr;text-align:left}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr}
+.cal button{padding:8px 0;margin:0;font-size:13px}
+.ok{background:var(--ok)!important;color:#fff!important;border-color:var(--ac2)!important}
+.no{background:var(--no)!important;color:#fff!important;border-color:var(--no)!important}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal>.card{width:100%;max-width:420px;margin:0}
+
+.door-overlay{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at center,#241515 0%,#09090b 82%);perspective:1300px;opacity:1;transition:opacity .5s ease}
+.door-overlay.off{opacity:0;pointer-events:none}
+.knock-hint{font-size:18px;font-weight:900;color:#FDE68A;min-height:26px;transition:transform .12s ease}
+.knock-hint.pulse{transform:scale(1.16)}
+.door-frame{width:240px;height:360px;position:relative;border:12px solid #2c1a10;border-radius:18px 18px 6px 6px;background:#141416;box-shadow:0 28px 70px rgba(0,0,0,.85)}
+.classroom-inside{position:absolute;inset:0;border-radius:6px;background:radial-gradient(circle at 50% 45%,rgba(255,206,0,.22),#141416 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
+.welcome-banner{background:rgba(221,0,0,.28);border:1.5px solid rgba(221,0,0,.85);color:#FEF3C7;padding:10px 16px;border-radius:14px;font-size:18px;font-weight:900;opacity:0;transform:translateY(12px) scale(.94);transition:all .55s ease}
+.door-overlay.open .welcome-banner{opacity:1;transform:translateY(0) scale(1)}
+.door-panel{position:absolute;inset:0;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 9px),linear-gradient(155deg,#8c5a35 0%,#6f4324 52%,#563119 100%);border:2px solid #3f2413;transform-origin:right center;transform:rotateY(0deg);transition:transform 1.35s cubic-bezier(.22,.78,.24,1);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 20px}
+.door-overlay.open .door-panel{transform:rotateY(-108deg)}
+.door-overlay.shake .door-panel{animation:knockShake .13s ease}
+@keyframes knockShake{0%{transform:translateX(0) rotateY(0deg)}35%{transform:translateX(-4px) rotateY(-2deg)}70%{transform:translateX(3px) rotateY(1deg)}100%{transform:translateX(0) rotateY(0deg)}}
+.door-win{width:100%;height:96px;border-radius:10px;background:linear-gradient(135deg,rgba(254,243,199,.38),rgba(203,213,225,.18));border:4px solid #3e2313}
+.door-plate{background:linear-gradient(180deg,#fde68a,#d97706);color:#2c1a10;font-weight:900;font-size:16px;padding:5px 22px;border-radius:8px;border:1px solid #92400e}
+.door-lower{width:100%;height:110px;position:relative;border:3px solid rgba(44,26,16,.55);border-radius:8px}
+.lockplate{position:absolute;left:-10px;top:24px;width:16px;height:52px;border-radius:6px;background:linear-gradient(180deg,#fde68a,#b45309);border:1px solid #78350f}
+.knob{position:absolute;left:-18px;top:38px;width:24px;height:12px;border-radius:99px;background:linear-gradient(180deg,#fef08a,#d97706)}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header id="hdr" class="hide">
+  <div class="hdr-top">
     <div class="brand">
-      <div class="flag-badge" title="Deutschland">
-        <svg viewBox="0 0 3 2" width="100%" height="100%" preserveAspectRatio="none">
-          <rect width="3" height="2" fill="#000000"/>
-          <rect y="0.6667" width="3" height="1.3333" fill="#DD0000"/>
-          <rect y="1.3333" width="3" height="0.6667" fill="#FFCE00"/>
-        </svg>
-      </div>
-      <div class="title">
-        <h1>الطريق إلى ألمانيا</h1>
-        <p>Weg nach Deutschland • تطوان A0 ← برلين C2</p>
+      <svg class="badge" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ألمانيا"><rect width="3" height="2" fill="#FFCE00"/><rect width="3" height="1.333" fill="#DD0000"/><rect width="3" height="0.667" fill="#000000"/></svg>
+      <div>
+        <b style="font-size:15px">الطريق إلى ألمانيا</b>
+        <div class="mu" style="font-size:11px">Weg nach Deutschland</div>
       </div>
     </div>
-    <div class="prog-pill" id="prog-pill">0%</div>
-  </header>
-
-  <div class="card">
-    <div class="map-box">
-      <svg class="map-svg" viewBox="0 0 360 500" direction="ltr" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2b6cb0"/>
-            <stop offset="50%" stop-color="#1e4e79"/>
-            <stop offset="100%" stop-color="#163a5f"/>
-          </linearGradient>
-          <linearGradient id="moroccoGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#d6b36a"/>
-            <stop offset="100%" stop-color="#b78e46"/>
-          </linearGradient>
-          <linearGradient id="spainGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c9b465"/>
-            <stop offset="100%" stop-color="#88a856"/>
-          </linearGradient>
-          <linearGradient id="franceGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5d9c4b"/>
-            <stop offset="100%" stop-color="#7fb356"/>
-          </linearGradient>
-          <linearGradient id="germanyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3e7c44"/>
-            <stop offset="100%" stop-color="#57984c"/>
-          </linearGradient>
-          <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.45"/>
-          </filter>
-        </defs>
-
-        <!-- Ocean -->
-        <rect width="360" height="500" fill="url(#seaGrad)"/>
-        <g class="waves" stroke="rgba(255,255,255,0.16)" stroke-width="2" fill="none" stroke-linecap="round">
-          <path d="M18,75 q10,-5 20,0 t20,0"/>
-          <path d="M22,190 q12,-5 24,0 t24,0"/>
-          <path d="M250,360 q12,-5 24,0 t24,0"/>
-          <path d="M265,405 q10,-4 20,0 t20,0"/>
-          <path d="M16,425 q10,-4 20,0 t20,0"/>
-        </g>
-
-        <!-- Landmasses -->
-        <!-- Morocco -->
-        <path d="M12,442 C48,428 115,432 168,440 C215,446 270,458 345,452 L345,500 L12,500 Z"
-              fill="url(#moroccoGrad)" stroke="#5c4520" stroke-width="2.5"/>
-        <!-- Iberia -->
-        <path d="M25,392 C35,345 70,310 135,305 C185,302 220,318 208,360 C195,398 145,412 85,408 C52,406 28,402 25,392 Z"
-              fill="url(#spainGrad)" stroke="#535c2a" stroke-width="2.5"/>
-        <!-- France -->
-        <path d="M108,308 C115,250 112,202 152,182 C192,162 232,175 238,225 C242,268 215,305 170,312 C142,315 118,314 108,308 Z"
-              fill="url(#franceGrad)" stroke="#2e5425" stroke-width="2.5"/>
-        <!-- Germany -->
-        <path d="M210,192 C205,135 215,82 255,62 C295,42 332,68 338,118 C342,162 315,198 272,204 C242,208 216,204 210,192 Z"
-              fill="url(#germanyGrad)" stroke="#224926" stroke-width="2.5"/>
-
-        <!-- Snow Mountains (Alps / Pyrenees) -->
-        <g stroke="#334155" stroke-width="1">
-          <polygon points="175,302 190,278 205,302" fill="#94a3b8"/>
-          <polygon points="184,288 190,278 196,288" fill="#f8fafc"/>
-          <polygon points="222,226 238,196 254,226" fill="#94a3b8"/>
-          <polygon points="231,209 238,196 245,209" fill="#f8fafc"/>
-          <polygon points="242,230 258,204 274,230" fill="#cbd5e1"/>
-          <polygon points="252,214 258,204 264,214" fill="#ffffff"/>
-        </g>
-
-        <!-- Trees -->
-        <g fill="#2d6a2e" stroke="#1b431d" stroke-width="1">
-          <circle cx="136" cy="240" r="8"/><circle cx="148" cy="246" r="7"/><circle cx="128" cy="252" r="7"/>
-          <circle cx="290" cy="145" r="8"/><circle cx="302" cy="152" r="7"/><circle cx="282" cy="158" r="7"/>
-          <circle cx="235" cy="95" r="7"/><circle cx="247" cy="90" r="8"/>
-        </g>
-
-        <!-- Animated Ferry in Strait -->
-        <g class="ferry" transform="translate(46,412)">
-          <rect x="0" y="6" width="24" height="8" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
-          <rect x="6" y="1" width="12" height="6" rx="1.5" fill="#dd0000"/>
-          <circle cx="10" cy="10" r="1.2" fill="#0f172a"/>
-          <circle cx="16" cy="10" r="1.2" fill="#0f172a"/>
-        </g>
-
-        <!-- Title Banner -->
-        <g transform="translate(180,26)" filter="url(#softShadow)">
-          <path d="M-112,-14 L112,-14 L104,0 L112,14 L-112,14 L-104,0 Z" fill="#e6cfa3" stroke="#6b4e23" stroke-width="2"/>
-          <text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#3a2810">الطريق إلى ألمانيا — Weg nach Deutschland</text>
-        </g>
-
-        <!-- Cobblestone Adventure Path -->
-        <polyline id="route-shadow" points="86,456 84,392 178,348 168,236 254,174 236,126 300,88"
-                  fill="none" stroke="rgba(0,0,0,0.42)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline id="route-base" points="86,456 84,392 178,348 168,236 254,174 236,126 300,88"
-                  fill="none" stroke="#e2d1a7" stroke-width="7" stroke-dasharray="10 7" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline id="route-done" points="86,456 86,456"
-                  fill="none" stroke="#FFCE00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-        <!-- Landmarks & Pins (rendered by JS) -->
-        <g id="pins-layer"></g>
-
-        <!-- Animated Car -->
-        <g id="car-marker" transform="translate(86,456)" filter="url(#softShadow)">
-          <circle r="14" fill="#DD0000" stroke="#FFCE00" stroke-width="2.5"/>
-          <text y="5" text-anchor="middle" font-size="14">🚗</text>
-        </g>
-      </svg>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span class="pill" id="hst">🔥 0</span>
+      <button onclick="theme()" style="padding:6px 9px;margin:0">🌓</button>
     </div>
-
-    <div class="slider-row">
-      <span>التقدم: <b id="pct-lbl" style="color:var(--gold)">0%</b></span>
-      <input type="range" id="prog-slider" min="0" max="100" value="0">
+  </div>
+  <nav id="nav">
+    <button data-tab="home" onclick="show('home')">الرئيسية</button>
+    <button data-tab="road" onclick="show('road')">الطريق</button>
+    <button data-tab="words" onclick="show('words')">المفردات</button>
+    <button data-tab="cal" onclick="show('cal')">التقويم</button>
+    <button data-tab="set" onclick="show('set')">الإعدادات</button>
+  </nav>
+</header>
+<main id="app"></main>
+<div id="modal-root"></div>
+<div id="door" class="door-overlay off">
+  <div id="knockHint" class="knock-hint"></div>
+  <div class="door-frame">
+    <div class="classroom-inside">
+      <div style="font-size:44px">👨‍🏫</div>
+      <div class="welcome-banner">مرحبا بك في القسم</div>
     </div>
-
-    <div class="chips" id="chips-row"></div>
-  </div>
-
-  <div class="card">
-    <div class="levels" id="levels-list"></div>
-  </div>
-</div>
-
-<!-- Lesson Modal -->
-<div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
-  <div class="modal">
-    <h2 id="m-title"></h2>
-    <p class="sub" id="m-sub"></p>
-    <ul class="lesson-list" id="m-lessons"></ul>
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="m-toggle-btn" onclick="toggleDone()"></button>
-      <button class="btn btn-secondary" onclick="closeModal()">إغلاق</button>
+    <div class="door-panel">
+      <div class="door-win"></div>
+      <div class="door-plate">القسم</div>
+      <div class="door-lower">
+        <div class="lockplate"></div>
+        <div class="knob"></div>
+      </div>
     </div>
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
 <script>
-const stops = [
-  { id: "A0", city: "تطوان", title: "A0 — الانطلاق", icon: "🕌", x: 86, y: 456, sub: "الأساسيات الأولى من الصفر", lessons: ["الحروف الألمانية والنطق الصحيح", "التحية والتعريف بالنفس", "الأرقام وأيام الأسبوع"] },
-  { id: "A1", city: "الجزيرة الخضراء", title: "A1 — مبتدئ", icon: "⛴️", x: 84, y: 392, sub: "عبور المضيق وبداية المحادثة", lessons: ["الضمائر والأفعال المساعدة (sein / haben)", "الجمل البسيطة وطرح الأسئلة", "التسوق والوقت والأسرة"] },
-  { id: "A2", city: "برشلونة", title: "A2 — أساسي", icon: "⛪", x: 178, y: 348, sub: "التواصل اليومي والمواقف العملية", lessons: ["الماضي البسيط (Perfekt)", "المقارنة وحروف الجر المكانية", "السفر والمطعم والطبيب"] },
-  { id: "B1", city: "باريس", title: "B1 — متوسط", icon: "🗼", x: 168, y: 236, sub: "الاستقلالية في الكلام والكتابة", lessons: ["الجمل الجانبية (weil, dass, wenn)", "إبداء الرأي والمناقشة", "رسائل رسمية وتقديم نفس للعمل"] },
-  { id: "B2", city: "فرانكفورت", title: "B2 — فوق المتوسط", icon: "🏙️", x: 254, y: 174, sub: "لغة العمل والدراسة المتقدمة", lessons: ["المبني للمجهول (Passiv)", "تحليل النصوص والمقالات", "مقابلات العمل والعروض التقديمية"] },
-  { id: "C1", city: "دورتموند", title: "C1 — متقدم", icon: "⚽", x: 236, y: 126, sub: "الطلاقة العالية والدقة اللغوية", lessons: ["التعابير الاصطلاحية والأسلوب الأكاديمي", "النقاشات المركبة والارتجال", "فهم المحتوى السريع واللهجات"] },
-  { id: "C2", city: "برلين", title: "C2 — الإتقان", icon: "🏛️", x: 300, y: 88, sub: "الوصول الكامل لبوابة براندنبورغ", lessons: ["الإتقان الكامل لكل المهارات", "الفهم الدقيق للفروق اللغوية", "الكتابة الاحترافية والمناظرة"] }
-];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix = a => {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const key = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return key(d); };
+const fmt = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+const normDe = x => String(x || "").trim().replace(/[.!?]$/g, "").toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss");
+const normSearch = x => normDe(x).replace(/[أإآ]/g, "ا");
 
-const KEY = "weg_de_progress_v1";
-let state = JSON.parse(localStorage.getItem(KEY) || "{}");
-let doneIds = new Set(state.done || []);
-let activeId = "A0";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.firestore();
+db.enablePersistence().catch(() => {});
 
-function saveState() {
-  localStorage.setItem(KEY, JSON.stringify({ done: Array.from(doneIds) }));
+let D = { user: null, u: [] }, unsub = null, tab = "home", RG = "w", CM = 0, QW = "";
+const allW = LESSONS.flatMap(l => l.w);
+const me = () => D.u[0] || { mail: "", done: [], log: {}, srs: {}, time: {}, reports: [], lang: "da", rate: 0.85, rest: -1, since: key() };
+const doneCount = u => LESSONS.filter(l => (u.done || []).includes(l.id)).length;
+const NM = u => { const m = (u?.mail || "").toLowerCase(); return m.startsWith("redasoumati") ? "Reda" : m.startsWith("ranya") ? "رانيا" : (u?.mail ? u.mail.split("@")[0] : ""); };
+const name = i => NM(D.u[i]) || (NM(D.u[1 - i]) === "Reda" ? "رانيا" : "Reda");
+const due = () => Object.keys(me().srs || {}).filter(w => me().srs[w][1] <= key() && allW.some(x => x[0] === w));
+
+function streak() {
+  const u = me(); let c = 0;
+  for (let i = 0; i < 365; i++) {
+    const k = plus(-i);
+    if ((u.log[k] && u.log[k].length) || (u.time[k] || 0) >= 60) c++;
+    else if (i > 0) break;
+  }
+  return c;
 }
 
-function getProgressPct() {
-  if (doneIds.size === 0) return 0;
-  return Math.round((doneIds.size / stops.length) * 100);
+const T = {
+  da: { start:"ابدا الحصة", cont:"كمل الحصة", home:"الرئيسية", road:"الطريق", words:"المفردات", cal:"التقويم", set:"الإعدادات", today:"دقايق اليوم", les:"الدروس", prog:"التقدم ديالنا", rest:"نهار الراحة", lang:"اللغة", theme:"ليلي / نهاري", out:"خروج", next:"التالي", hear:"سمع الكلمة", hearS:"سماع الجملة", exit:"خرج (كيتحفظ)", rate:"سرعة النطق" },
+  ar: { start:"ابدأ الحصة", cont:"أكمل الحصة", home:"الرئيسية", road:"الطريق", words:"المفردات", cal:"التقويم", set:"الإعدادات", today:"دقائق اليوم", les:"الدروس", prog:"تقدمنا", rest:"يوم الراحة", lang:"اللغة", theme:"ليلي / نهاري", out:"تسجيل الخروج", next:"التالي", hear:"استمع للكلمة", hearS:"سماع الجملة", exit:"خروج (يُحفظ)", rate:"سرعة النطق" },
+  de: { start:"Unterricht starten", cont:"Weiterlernen", home:"Start", road:"Der Weg", words:"Wörter", cal:"Kalender", set:"Einstellungen", today:"Minuten heute", les:"Lektionen", prog:"Unser Fortschritt", rest:"Ruhetag", lang:"Sprache", theme:"Hell / Dunkel", out:"Abmelden", next:"Weiter", hear:"Wort hören", hearS:"Satz hören", exit:"Zurück (gespeichert)", rate:"Sprechtempo" }
+};
+const t = k => (T[me().lang === "ar" ? "ar" : me().lang === "de" ? "de" : "da"][k]) || T.da[k];
+
+function save() {
+  const u = me();
+  if (!u.mail) return;
+  u.at = Date.now();
+  db.collection("users").doc(u.mail).set(u, { merge: true }).catch(() => {
+    try { localStorage.setItem("triq_backup_" + u.mail, JSON.stringify(u)); } catch(e) {}
+  });
 }
 
-function lerpCar(pct) {
-  const f = Math.max(0, Math.min(1, pct / 100));
-  const total = stops.length - 1;
-  const idx = Math.min(total - 1, Math.floor(f * total));
-  const local = f * total - idx;
-  const a = stops[idx], b = stops[idx + 1];
-  return { x: a.x + (b.x - a.x) * local, y: a.y + (b.y - a.y) * local, idx };
+try {
+  document.documentElement.dataset.theme = localStorage.th || "dark";
+} catch(e) {}
+function theme() {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.th = r.dataset.theme; } catch(e) {}
 }
 
-function updateMapVisual(pct) {
-  document.getElementById("pct-lbl").textContent = pct + "%";
-  document.getElementById("prog-pill").textContent = pct + "%";
-  document.getElementById("prog-slider").value = pct;
-  const car = lerpCar(pct);
-  document.getElementById("car-marker").setAttribute("transform", `translate(${car.x.toFixed(1)},${car.y.toFixed(1)})`);
-  const donePts = stops.slice(0, car.idx + 1).map(s => `${s.x},${s.y}`).join(" ") + ` ${car.x.toFixed(1)},${car.y.toFixed(1)}`;
-  document.getElementById("route-done").setAttribute("points", donePts);
-
-  const pins = stops.map(s => {
-    const isDone = doneIds.has(s.id);
-    const fill = isDone ? "#22c55e" : "#1e3a5f";
-    const stroke = isDone ? "#dcfce7" : "#facc15";
-    return `
-      <g transform="translate(${s.x},${s.y})" style="cursor:pointer" onclick="openModal('${s.id}')">
-        <path d="M-12,-28 L12,-28 L12,-10 L0,0 L-12,-10 Z" fill="${fill}" stroke="${stroke}" stroke-width="2" filter="url(#softShadow)"/>
-        <text y="-14" text-anchor="middle" font-size="13">${s.icon}</text>
-        <rect x="-32" y="4" width="64" height="16" rx="6" fill="rgba(13,13,15,0.86)" stroke="${isDone ? '#22c55e' : '#facc15'}" stroke-width="1"/>
-        <text y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${s.city} ${s.id}</text>
-      </g>
-    `;
-  }).join("");
-  document.getElementById("pins-layer").innerHTML = pins;
+function say(x) {
+  if (!window.speechSynthesis || !x) return;
+  try {
+    const s = speechSynthesis;
+    const u = new SpeechSynthesisUtterance(x);
+    u.lang = "de-DE";
+    const v = s.getVoices().filter(v => (v.lang || "").startsWith("de"));
+    u.voice = v.find(v => /premium|enhanced/i.test(v.name + v.voiceURI)) || v[0] || null;
+    u.rate = me().rate || 0.85;
+    s.cancel();
+    s.speak(u);
+  } catch(e) {}
 }
 
-function renderLists() {
-  document.getElementById("chips-row").innerHTML = stops.map(s => `
-    <button class="chip ${doneIds.has(s.id) ? 'done' : ''} ${activeId === s.id ? 'active' : ''}" onclick="jumpTo('${s.id}')">${s.icon} ${s.id}</button>
-  `).join("");
-
-  document.getElementById("levels-list").innerHTML = stops.map(s => {
-    const d = doneIds.has(s.id);
-    return `
-      <div class="lvl-card ${d ? 'done' : ''} ${activeId === s.id ? 'active' : ''}" onclick="openModal('${s.id}')">
-        <div class="lvl-info">
-          <h3>${s.icon} ${s.title} — ${s.city}</h3>
-          <p>${s.sub}</p>
-        </div>
-        <span class="lvl-badge">${d ? 'مكتمل ✓' : 'ابدأ'}</span>
-      </div>
-    `;
-  }).join("");
+function loginView() {
+  $("hdr").classList.add("hide");
+  $("app").innerHTML = `<div class="card" style="text-align:center;margin-top:60px;padding:28px 18px">
+    <svg class="badge" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;width:72px;height:48px;margin-bottom:12px" role="img" aria-label="ألمانيا"><rect width="3" height="2" fill="#FFCE00"/><rect width="3" height="1.333" fill="#DD0000"/><rect width="3" height="0.667" fill="#000000"/></svg>
+    <h1>الطريق إلى ألمانيا</h1>
+    <p class="mu">Weg nach Deutschland · A1 → C2</p>
+    <button class="p full" style="margin-top:16px;padding:14px" onclick="enter()">دخول بـ Google</button>
+    <p class="mu" id="err" style="color:var(--no);margin-top:10px"></p>
+  </div>`;
 }
 
-function jumpTo(id) {
-  activeId = id;
-  const idx = stops.findIndex(s => s.id === id);
-  const pct = Math.round((idx / (stops.length - 1)) * 100);
-  updateMapVisual(pct);
-  renderLists();
+function enter() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).catch(err => {
+    if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+      auth.signInWithRedirect(provider);
+    } else {
+      $("err").textContent = err.message || "وقع خطأ في تسجيل الدخول";
+    }
+  });
 }
 
-function openModal(id) {
-  activeId = id;
-  const s = stops.find(x => x.id === id);
-  document.getElementById("m-title").textContent = `${s.icon} ${s.title} — ${s.city}`;
-  document.getElementById("m-sub").textContent = s.sub;
-  document.getElementById("m-lessons").innerHTML = s.lessons.map(l => `<li>${l}</li>`).join("");
-  document.getElementById("m-toggle-btn").textContent = doneIds.has(id) ? "إلغاء الإكمال" : "تعليم كمكتمل ✓";
-  document.getElementById("modal-bg").classList.add("open");
-  renderLists();
-}
-
-function closeModal() {
-  document.getElementById("modal-bg").classList.remove("open");
-}
-
-function toggleDone() {
-  if (doneIds.has(activeId)) doneIds.delete(activeId);
-  else doneIds.add(activeId);
-  saveState();
-  const pct = getProgressPct();
-  updateMapVisual(pct);
-  renderLists();
-  closeModal();
-}
-
-document.getElementById("prog-slider").addEventListener("input", e => {
-  updateMapVisual(Number(e.target.value));
+auth.onAuthStateChanged(user => {
+  if (unsub) { unsub(); unsub = null; }
+  D = { user: null, u: [] };
+  if (!user) return loginView();
+  const mail = user.email.toLowerCase();
+  unsub = db.collection("users").onSnapshot({ includeMetadataChanges: true }, q => {
+    const all = q.docs.map(d => d.data());
+    const remote = all.find(u => (u.mail || "").toLowerCase() === mail);
+    const first = D.user === null;
+    if (!remote && first && q.metadata.fromCache) return;
+    const newer = !first && remote && (remote.at || 0) > (me().at || 0);
+    const mine = first || newer ? (remote || { mail, done: [], log: {}, srs: {}, time: {}, reports: [], lang: "da", rate: 0.85, rest: -1, since: key() }) : me();
+    mine.mail = mail;
+    for (const [k, v] of [["done",[]],["log",{}],["srs",{}],["time",{}],["reports",[]]]) mine[k] = mine[k] || v;
+    if (mine.s && mine.s.v !== 2) mine.s = null;
+    D = { user: 0, u: [mine, all.find(u => (u.mail || "").toLowerCase() !== mail) || { done: [], log: {}, time: {} }] };
+    if (!remote && first) save();
+    if (!$("board") && !$("stay")) show(tab);
+    else if (newer) me().s ? room() : show("home");
+  }, () => {
+    $("hdr").classList.add("hide");
+    $("app").innerHTML = `<div class="card">هاد الحساب ما عندوش الصلاحية.<button class="full" onclick="auth.signOut()">خروج</button></div>`;
+  });
 });
 
-updateMapVisual(getProgressPct());
-renderLists();
+function show(p) {
+  tab = p;
+  $("hdr").classList.remove("hide");
+  $("hst").textContent = "🔥 " + streak();
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === p));
+  const u = me();
+  if (p === "home") $("app").innerHTML = homeView();
+  else if (p === "road") $("app").innerHTML = roadView();
+  else if (p === "words") $("app").innerHTML = wordsView();
+  else if (p === "cal") $("app").innerHTML = calView();
+  else $("app").innerHTML = setView(u);
+}
+
+function mins(u, from, to) {
+  let n = 0;
+  for (let i = from; i < to; i++) n += (u.time || {})[plus(-i)] || 0;
+  return Math.round(n / 60);
+}
+
+function perfCard() {
+  const N = RG === "y" ? 12 : RG === "m" ? 4 : 7;
+  const size = RG === "y" ? 30 : RG === "m" ? 7 : 1;
+  const S = D.u.map(u => [...Array(N)].map((_, i) => mins(u, (N - 1 - i) * size, (N - i) * size)));
+  const max = Math.max(10, ...S.flat());
+  const path = v => v.map((n, i) => {
+    const x = 20 + i * 300 / (N - 1), y = 115 - n / max * 95;
+    if (!i) return `M${x} ${y}`;
+    const px = 20 + (i - 1) * 300 / (N - 1), py = 115 - v[i - 1] / max * 95, c = (px + x) / 2;
+    return `C${c} ${py} ${c} ${y} ${x} ${y}`;
+  }).join("");
+  return `<div class="card">
+    <div class="row"><h2>مبيان الأداء</h2><span class="mu">دقائق الدراسة</span></div>
+    <div class="seg">
+      ${[["w","الأسبوع"],["m","الشهر"],["y","السنة"]].map(([k,n]) => `<button class="${RG===k?"active":""}" onclick="RG='${k}';show('home')">${n}</button>`).join("")}
+    </div>
+    <svg viewBox="0 0 340 135" width="100%" direction="ltr">
+      <path d="${path(S[0])}L320 115L20 115Z" fill="#DD0000" opacity=".20"/>
+      <path d="${path(S[1])}" fill="none" stroke="#FFCE00" stroke-width="2.5" opacity=".85"/>
+      <path d="${path(S[0])}" fill="none" stroke="#DD0000" stroke-width="3"/>
+      ${S[0].map((n,i) => `<circle cx="${20+i*300/(N-1)}" cy="${115-n/max*95}" r="4" fill="#DD0000"/>`).join("")}
+      <text x="20" y="14" font-size="11" fill="var(--mu)">${max} min</text>
+    </svg>
+    <div class="mu"><span style="color:#DD0000">● ${esc(name(0))}</span> &nbsp; <span style="color:#FFCE00">● ${esc(name(1))}</span></div>
+  </div>`;
+}
+
+function homeView() {
+  const u = me(), n = doneCount(u), pct = Math.round(n / LESSONS.length * 100);
+  const todayMin = Math.floor((u.time[key()] || 0) / 60);
+  return `<div class="card">
+    <div class="row">
+      <div><h1>مرحبا ${esc(name(0))} 👋</h1><span class="mu">A1 · ${n}/${LESSONS.length} دروس</span></div>
+      <span class="pill">${pct}%</span>
+    </div>
+    <div class="bar"><i style="width:${Math.min(100, todayMin / 90 * 100)}%"></i></div>
+    <div class="mu" style="margin-bottom:10px">⏱ ${todayMin} / 90 دقيقة اليوم</div>
+    <button class="p full" style="padding:15px;font-size:18px" onclick="start()">${u.s ? t("cont") : t("start")} ▶</button>
+  </div>
+  <div class="row">
+    <div class="stat"><b style="font-size:18px">🔥 ${streak()}</b><div class="mu">أيام متتالية</div></div>
+    <div class="stat"><b style="font-size:18px">${Object.keys(u.srs).length}</b><div class="mu">الكلمات</div></div>
+    <div class="stat"><b style="font-size:18px">${due().length}</b><div class="mu">للمراجعة</div></div>
+  </div>
+  <div class="card">
+    <h2>${t("prog")}</h2>
+    ${[0,1].map(i => `<div class="row"><span class="mu">${esc(name(i))}</span><span class="mu">${doneCount(D.u[i])}/${LESSONS.length}</span></div><div class="bar"><i style="width:${doneCount(D.u[i])/LESSONS.length*100}%"></i></div>`).join("")}
+  </div>
+  ${perfCard()}`;
+}
+
+function calView() {
+  const u = me(), now = new Date(), f = new Date(now.getFullYear(), now.getMonth() + CM, 1);
+  const y = f.getFullYear(), m = f.getMonth();
+  let c = "<span></span>".repeat((f.getDay() + 6) % 7);
+  for (let i = 1; i <= new Date(y, m + 1, 0).getDate(); i++) {
+    const d = new Date(y, m, i), k = key(d);
+    const has = (u.log[k] || []).length > 0;
+    const missed = !has && k >= u.since && k < key() && d.getDay() !== u.rest;
+    c += `<button class="${has ? "ok" : missed ? "no" : ""}" onclick="showDay('${k}')">${i}</button>`;
+  }
+  return `<div class="card">
+    <div class="row"><button onclick="CM--;show('cal')">‹</button><b>${m + 1}/${y}</b><button onclick="CM++;show('cal')">›</button></div>
+    <div class="cal" style="margin-top:8px">${c}</div>
+    <div id="day" class="mu" style="margin-top:12px">اضغط على أي يوم لعرض التفاصيل.</div>
+  </div>`;
+}
+
+function showDay(k) {
+  const logs = me().log[k] || [];
+  $("day").innerHTML = logs.length
+    ? logs.map(x => {
+        const l = LESSONS.find(ll => ll.id === x.lesson);
+        return l ? `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(l.t)}: ${x.score}/${x.total}</span><button onclick="start('${esc(l.id)}')">عاود</button></div>` : "";
+      }).join("")
+    : `<p>ما كايناش حصة فهاد اليوم (${esc(k)}).</p>`;
+}
+
+function roadView() {
+  const C = ["تطوان A0","الجزيرة الخضراء A1","برشلونة A2","باريس B1","فرانكفورت B2","دورتموند C1","برلين C2"];
+  const P = C.map((_, i) => [i % 2 ? 245 : 75, 535 - i * 82]);
+  const a = doneCount(D.u[0]), b = doneCount(D.u[1]), f = Math.min(a, b) / Math.max(1, LESSONS.length);
+  const x = 75 + 170 * Math.min(f, 1), y = 535 - 82 * Math.min(f, 1);
+  return `<div class="card">
+    <h2>${t("road")}</h2>
+    <svg viewBox="0 0 320 580" width="100%" direction="ltr">
+      <polyline points="${P.join(" ")}" fill="none" stroke="var(--sf)" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="${P.join(" ")}" fill="none" stroke="var(--ac)" stroke-width="4" stroke-dasharray="10 8"/>
+      ${C.map((c,i) => `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="13" fill="${i<=1?"var(--ac)":"var(--sf)"}" stroke="var(--line)" stroke-width="2"/><text x="${P[i][0]}" y="${P[i][1]+30}" text-anchor="middle" font-size="13" fill="var(--ink)">${c}</text>`).join("")}
+      <text x="${x}" y="${y-8}" font-size="30" text-anchor="middle">🚗</text>
+    </svg>
+    <p class="mu" style="text-align:center">${a === b ? "راكم فـ نفس النقطة، يلا بجوج!" : "السيارة كتسنى " + esc(name(a < b ? 0 : 1)) + " باش تمشيو بجوج."}</p>
+  </div>`;
+}
+
+function wordsView() {
+  setTimeout(() => filterW(QW), 0);
+  return `<div class="card">
+    <input class="full" style="width:100%;margin-bottom:8px" placeholder="🔍 بحث على كلمة..." value="${esc(QW)}" oninput="filterW(this.value)">
+    <div id="wlist">${allW.map((w, i) => `<div class="row" data-s="${esc(normSearch(w[0] + " " + w[1]))}" style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div><b class="l">${esc(w[0])}</b><div class="mu">${esc(w[1])}</div></div>
+      <button onclick="say(allW[${i}][0])">🔊</button>
+    </div>`).join("")}</div>
+  </div>`;
+}
+
+function filterW(v) {
+  QW = v || "";
+  document.querySelectorAll("[data-s]").forEach(r => {
+    r.style.display = r.dataset.s.includes(normSearch(QW)) ? "" : "none";
+  });
+}
+
+function libraryCard(u) {
+  const doneLessons = LESSONS.filter(l => (u.done || []).includes(l.id));
+  const body = doneLessons.length
+    ? doneLessons.map(l => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
+        <div><b>${esc(l.t)}</b><div class="mu">${l.w.length} كلمات</div></div>
+        <button onclick="start('${esc(l.id)}')">مراجعة</button>
+      </div>`).join("")
+    : `<div class="mu">مازال ما كملتي حتى درس.</div>`;
+  return `<div class="card">
+    <div class="row"><h2>📚 المكتبة</h2><span class="pill">${doneLessons.length}/${LESSONS.length}</span></div>
+    ${body}
+  </div>`;
+}
+
+function setView(u) {
+  return `${libraryCard(u)}
+  <div class="card">
+    <h2>${t("lang")}</h2>
+    <select class="full" onchange="me().lang=this.value;save();show('set')">
+      ${[["da","الدارجة"],["ar","العربية الفصحى"],["de","Deutsch"]].map(([v,n]) => `<option value="${v}" ${(u.lang||"da")===v?"selected":""}>${n}</option>`).join("")}
+    </select>
+    <h2 style="margin-top:12px">${t("rest")}</h2>
+    <select class="full" onchange="me().rest=+this.value;save()">
+      <option value="-1">—</option>
+      ${["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].map((n,i) => `<option value="${i}" ${u.rest===i?"selected":""}>${n}</option>`).join("")}
+    </select>
+    <h2 style="margin-top:12px">${t("rate")}</h2>
+    <div class="seg">
+      ${[[0.65,"بطيء"],[0.85,"عادي"],[1,"سريع"]].map(([r,n]) => `<button class="${(u.rate||0.85)===r?"active":""}" onclick="me().rate=${r};save();show('set');say('Guten Morgen!')">${n}</button>`).join("")}
+    </div>
+    <button class="full" style="margin-top:12px" onclick="theme()">${t("theme")}</button>
+    <button class="full" style="color:var(--no)" onclick="auth.signOut()">${t("out")}</button>
+  </div>
+  <div class="card">
+    <h2>البلاغات على الأخطاء</h2>
+    <div class="mu">${(u.reports || []).map(r => esc(r)).join("<br>") || "والو"}</div>
+  </div>`;
+}
+
+function buildSession(u, id) {
+  const l = LESSONS.find(ll => ll.id === id) || LESSONS.find(ll => !(u.done || []).includes(ll.id)) || LESSONS[0];
+  const q = (k, w) => ({ k, w: w[0] });
+  const rev = due().slice(0, 6).map(w => ({ k: "rev", w }));
+  const steps = [
+    ...rev,
+    ...l.w.slice(0, 3).map(w => q("learn", w)),
+    ...l.w.slice(0, 3).map(w => q("pick", w)),
+    ...l.w.slice(3).map(w => q("learn", w)),
+    ...l.w.slice(3).map(w => q("listen", w)),
+    { k: "talk" },
+    ...mix(l.w).slice(0, 3).map(w => q("write", w)),
+    ...mix(l.w).map(w => q("exam", w))
+  ];
+  u.s = { v: 2, id: l.id, i: 0, steps, miss: [], ex: [] };
+  save();
+}
+
+function start(id) {
+  const u = me();
+  const s = u.s;
+  const invalid = !s || !Array.isArray(s.steps) || !s.steps.length ||
+    !s.steps.every(st => st && (st.k === "talk" || curW(st.w)));
+  if (invalid || id) {
+    buildSession(u, id);
+  }
+  playDoorSequence(room);
+}
+
+const curL = () => LESSONS.find(l => l.id === me().s.id) || LESSONS[0];
+const curW = w => allW.find(x => x[0] === w);
+
+
+let doorTimers = [], actx = null;
+function getCtx(){
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  } catch(e) { return null; }
+}
+function playKnock(){
+  const ctx = getCtx(); if (!ctx) return;
+  try {
+    const t = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(175, t);
+    osc.frequency.exponentialRampToValueAtTime(68, t + 0.08);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.32, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.11);
+  } catch(e) {}
+}
+function playLatch(){
+  const ctx = getCtx(); if (!ctx) return;
+  try {
+    [0, 0.055].forEach((off, i) => {
+      const t = ctx.currentTime + off, osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(i ? 920 : 1250, t);
+      osc.frequency.exponentialRampToValueAtTime(240, t + 0.03);
+      g.gain.setValueAtTime(0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.05);
+    });
+  } catch(e) {}
+}
+function playDoorOpen(){
+  const ctx = getCtx(); if (!ctx) return;
+  try {
+    const t0 = ctx.currentTime, len = Math.floor(ctx.sampleRate * 0.9), buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const flt = ctx.createBiquadFilter(); flt.type = "lowpass";
+    flt.frequency.setValueAtTime(220, t0); flt.frequency.exponentialRampToValueAtTime(520, t0 + 0.4); flt.frequency.exponentialRampToValueAtTime(160, t0 + 0.9);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.12, t0 + 0.2); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.9);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start(t0);
+    [0.08, 0.34, 0.62].forEach((d, i) => {
+      const t = t0 + d, o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = "triangle"; const b = 360 + i * 45;
+      o.frequency.setValueAtTime(b, t); o.frequency.exponentialRampToValueAtTime(b * 0.86, t + 0.14);
+      og.gain.setValueAtTime(0.001, t); og.gain.linearRampToValueAtTime(0.035, t + 0.03); og.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + 0.17);
+    });
+  } catch(e) {}
+}
+function playDoorSequence(onDone){
+  doorTimers.forEach(clearTimeout); doorTimers = [];
+  getCtx();
+  const door = $("door"), hint = $("knockHint");
+  if (!door || !hint) return onDone();
+  door.classList.remove("off", "open", "shake");
+  hint.textContent = "دق... دق... دق...";
+  void door.offsetWidth;
+  [250, 500, 750, 1250, 1500, 1750].forEach(ms => doorTimers.push(setTimeout(() => {
+    playKnock();
+    door.classList.remove("shake"); hint.classList.remove("pulse");
+    void door.offsetWidth;
+    door.classList.add("shake"); hint.classList.add("pulse");
+  }, ms)));
+  doorTimers.push(setTimeout(() => { hint.textContent = ""; playLatch(); }, 2150));
+  doorTimers.push(setTimeout(() => { door.classList.add("open"); playDoorOpen(); }, 2280));
+  doorTimers.push(setTimeout(() => { door.classList.add("off"); onDone(); }, 3850));
+}
+
+function room() {
+  $("hdr").classList.add("hide");
+  const s = me().s, st = s.steps[s.i];
+  $("app").innerHTML = `<div class="row" style="margin-top:8px">
+    <button onclick="show('home')">${t("exit")}</button>
+    <span class="pill">⏱ <span id="clock">${fmt(me().time[key()] || 0)}</span> / 90:00</span>
+  </div>
+  <div class="bar"><i style="width:${s.i / s.steps.length * 100}%"></i></div>
+  <p style="margin:6px 0">👨‍🏫 <b id="talk"></b></p>
+  <div class="board" id="board"></div>
+  <button class="full" style="margin-top:10px" onclick="openReport()">⚠️ بلّغ على غلط</button>`;
+
+  if (!st) return finishLesson();
+  const w = st.w && curW(st.w);
+  if (st.k !== "talk" && !w) {
+    buildSession(me(), s.id);
+    return room();
+  }
+  const nx = `<button class="p full" style="margin-top:12px" onclick="nextStep()">${t("next")}</button>`;
+  const setB = (msg, html) => { $("talk").textContent = msg; $("board").innerHTML = html; };
+
+  if (st.k === "learn") {
+    setB("سمع وعاود بصوت عالي.", `
+      <div class="de">${esc(w[0])}</div>
+      <h2>${esc(w[1])}</h2>
+      <button onclick="say(curW(me().s.steps[me().s.i].w)[0])">🔊 ${t("hear")}</button>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,.15);margin:14px 0">
+      <p class="l" style="font-size:18px;text-align:center">${esc(w[2])}</p>
+      <p style="opacity:.85">${esc(w[3])}</p>
+      <button onclick="say(curW(me().s.steps[me().s.i].w)[2])">🔊 ${t("hearS")}</button>
+      ${nx}`);
+  } else if (st.k === "talk") {
+    const d = curL().d;
+    setB("حوار صغير. سمع ومثلوه.", d.map((line, idx) => `
+      <div style="margin:10px 0;padding:8px;background:rgba(255,255,255,.08);border-radius:12px">
+        <p class="l" style="margin:0 0 6px;text-align:center">${esc(line[0])}</p>
+        <button onclick="say(curL().d[${idx}][0])">🔊 ${t("hearS")}</button>
+        <details style="margin-top:6px"><summary>الترجمة</summary>${esc(line[1])}</details>
+      </div>`).join("") + nx);
+  } else if (st.k === "write" || st.k === "rev") {
+    setB(st.k === "rev" ? "مراجعة: عقلتي عليها؟" : "دابا كتب بالألمانية.", `
+      <h2>${esc(w[1])}</h2>
+      <input id="in" class="l" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="de" placeholder="اكتب هنا...">
+      <button class="p full" onclick="checkAns($('in').value)">صحح</button>
+      <div id="fb"></div>`);
+  } else {
+    const opts = mix([w, ...mix(allW.filter(x => x !== w)).slice(0, 2)]);
+    const isDeAns = st.k === "exam";
+    s.opts = opts.map(x => x[isDeAns ? 0 : 1]);
+    setB(st.k === "exam" ? "امتحان: التصحيح فالأخير." : st.k === "listen" ? "سمع واختار المعنى." : "اختار المعنى.", `
+      ${st.k === "listen" ? `<button onclick="say(curW(me().s.steps[me().s.i].w)[0])">🔊 ${t("hear")}</button>` : `<div class="de">${esc(isDeAns ? w[1] : w[0])}</div>`}
+      <div style="margin-top:10px">${s.opts.map((x, i) => `<button class="full" onclick="checkAns(me().s.opts[${i}])">${esc(x)}</button>`).join("")}</div>
+      <div id="fb"></div>`);
+  }
+}
+
+function checkAns(val) {
+  const s = me().s, st = s.steps[s.i], w = curW(st.w);
+  if ($("fb") && $("fb").textContent) return;
+  const typed = st.k === "write" || st.k === "rev";
+  const good = typed || st.k === "exam" ? w[0] : w[1];
+  const ok = typed ? normDe(val) === normDe(good) : String(val).trim() === String(good).trim();
+  if (!ok && !s.miss.includes(w[0])) s.miss.push(w[0]);
+  if (st.k === "exam") { s.ex.push({ ok, w: w[0] }); return nextStep(); }
+  $("fb").innerHTML = `<p style="margin-top:10px;font-weight:800">${ok ? "✓ برافو!" : "✗ الصواب:"} ${esc(good)}</p>
+    ${ok && typed && val.trim() !== good ? "<p style='font-size:13px'>رد البال للحروف الكبيرة (Großschreibung).</p>" : ""}
+    <button class="p full" onclick="nextStep()">${t("next")}</button>`;
+}
+
+function nextStep() { me().s.i++; save(); room(); }
+
+function finishLesson() {
+  const u = me(), s = u.s, score = s.ex.filter(x => x.ok).length;
+  if (!s.counted) {
+    s.counted = true;
+    if (!u.done.includes(s.id)) u.done.push(s.id);
+    curL().w.map(w => w[0]).concat(s.steps.filter(x => x.k === "rev").map(x => x.w)).forEach(w => {
+      const box = s.miss.includes(w) ? 0 : Math.min(((u.srs[w] && u.srs[w][0]) ?? -1) + 1, 3);
+      u.srs[w] = [box, plus([1, 3, 7, 21][box])];
+    });
+    (u.log[key()] = u.log[key()] || []).push({ lesson: s.id, score, total: s.ex.length, miss: s.miss });
+    save();
+  }
+  $("talk").textContent = score === s.ex.length ? "ممتاز! قربتي لألمانيا." : "مزيان! الغلط كيعلم.";
+  $("board").innerHTML = `<h2>${esc(curL().t)}: ${score}/${s.ex.length}</h2>
+    ${s.ex.map(x => { const ww = curW(x.w); return `<div>${x.ok ? "✓" : "✗"} <bdi>${esc(x.w)}</bdi> = ${esc(ww ? ww[1] : "")}</div>`; }).join("")}
+    <p style="margin-top:10px">للمراجعة: ${esc(s.miss.join("، ") || "والو")}</p>
+    <button class="p full" onclick="me().s=null;save();show('home')">رجع للرئيسية</button>`;
+}
+
+function openReport() {
+  $("modal-root").innerHTML = `<div class="modal" onclick="if(event.target===this)$('modal-root').innerHTML=''">
+    <div class="card">
+      <h2>بلّغ على غلط</h2>
+      <textarea id="rep-txt" class="full" style="width:100%;min-height:90px" placeholder="شنو الغلط اللي بان ليك؟"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="full" onclick="$('modal-root').innerHTML=''">إلغاء</button>
+        <button class="p full" onclick="submitReport()">إرسال</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function submitReport() {
+  const txt = ($("rep-txt").value || "").trim();
+  if (txt) {
+    const s = me().s, st = s && s.steps[s.i];
+    me().reports.push(((st && st.w) || (s && s.id) || "عام") + ": " + txt);
+    save();
+  }
+  $("modal-root").innerHTML = "";
+}
+
+setInterval(() => {
+  if (D.user === null || !$("board") || document.hidden) return;
+  const u = me(), k = key();
+  u.time[k] = (u.time[k] || 0) + 1;
+  if (u.time[k] % 15 === 0) save();
+  if ($("clock")) $("clock").textContent = fmt(u.time[k]);
+}, 1000);
 </script>
 </body>
 </html>
