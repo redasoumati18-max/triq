@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الطريق إلى ألمانيا</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="الطريق إلى ألمانيا">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2330;--mu:#6b7280;--ac:#1b7f9f;--line:#e4e0d4;--board:#23483a;--ok:#2e9e6a;--no:#c4554d}
+[data-theme=dark]{--bg:#141820;--card:#1e2430;--ink:#eef1f6;--mu:#9aa3b2;--ac:#4fb6d4;--line:#2c3443;--board:#17332a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px)}
+main{max-width:860px;margin:auto;padding:12px 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+h1{font-size:21px;margin:6px 0}h2{font-size:16px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:14px}
+button,input{font:inherit;border-radius:12px;padding:10px 14px}
+button{border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;margin:4px 0}
+button.g{background:transparent;color:var(--ac)}
+button.full{display:block;width:100%}
+input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:4px 0}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.grid{display:grid;gap:10px}.grid .card{margin:0}
+@media(min-width:720px){.grid{grid-template-columns:1.2fr 1fr;align-items:start}}
+svg{width:100%;max-height:440px}
+.board{background:var(--board);color:#f3f7f0;border:8px solid #8a6238;border-radius:12px;padding:18px;min-height:260px;text-align:center}
+.board button{background:#f3f7f0;color:#1d2330;border-color:#f3f7f0}
+.board input{background:#fff;color:#1d2330;text-align:center}
+.de{font-size:34px;font-weight:800;direction:ltr}
+.ltr{direction:ltr}
+.cert{border:4px double #c79a2b;border-radius:14px;padding:18px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
+db.enablePersistence().catch(()=>{});
+let D={user:null,u:[]}, unsub=null;
+const blank=()=>({name:"شريكك",done:[],log:{},s:null});
+const save=()=>{const u=me();if(u)u.at=Date.now();if(u)db.collection("users").doc(u.mail).set(u).catch(()=>alert("ما تحفظش. تأكد من الإنترنت وقواعد Firestore."))};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const me=()=>D.u[D.user];
+const name=i=>esc(D.u[i].name||"شريكك");
+const lesson=()=>LESSONS[me().s.lesson];
+const nextLesson=()=>{const i=LESSONS.findIndex((l,k)=>!me().done.includes(k));return i<0?0:i};
+const C=[["تطوان",-5.37,35.57,1],["",-5.32,35.69],["الجزيرة الخضراء A1",-5.45,36.13,1],["",-4.42,36.72],["",-2.46,36.84],["",-1.13,37.99],["",-.48,38.35],["",-.38,39.47],["برشلونة A2",2.17,41.39,1],["",2.89,42.69],["",3.88,43.61],["",4.84,45.76],["باريس B1",2.35,48.86,1],["",6.18,49.12],["فرانكفورت B2",8.68,50.11,1],["دورتموند C1",7.47,51.51,1],["برلين C2",13.4,52.52,1]];
+const P=C.map(c=>[(c[1]+7)*17,(53.5-c[2])*17]);
+const pct=u=>Math.min(100,u.done.length*12.5/60);
+function map(){
+  const t=Math.min(...D.u.map(pct))/100*(P.length-1), i=Math.min(Math.floor(t),P.length-2), f=t-i;
+  const x=P[i][0]+(P[i+1][0]-P[i][0])*f, y=P[i][1]+(P[i+1][1]-P[i][1])*f;
+  return `<svg viewBox="-20 0 400 330" direction="ltr"><polyline points="${P.join(" ")}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-dasharray="6 4"/>`+
+  C.map((c,k)=>`<circle cx="${P[k][0]}" cy="${P[k][1]}" r="${c[3]?5:2.5}" fill="var(--ac)"/>`+(c[0]?`<text x="${P[k][0]+(k==16?-8:9)}" y="${P[k][1]+4}" font-size="11" fill="var(--ink)" text-anchor="${k==16?"end":"start"}">${c[0]}</text>`:"")).join("")+
+  `<text x="${x}" y="${y+5}" font-size="24" text-anchor="middle">🚗</text></svg>`;
+}
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function chart(){
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return key(d)});
+  const series=D.u.map(u=>days.map(k=>Object.entries(u.log||{}).filter(([d])=>d<=k).reduce((n,[,v])=>n+v.length,0)));
+  const max=Math.max(4,...series.flat()), col=["var(--ac)","#d9822b"];
+  return `<svg viewBox="0 0 280 130" direction="ltr"><path d="M20 10V110H270" fill="none" stroke="var(--line)"/><text x="2" y="14" font-size="10" fill="var(--mu)">${max}</text>`+
+  series.map((v,i)=>`<polyline fill="none" stroke="${col[i]}" stroke-width="3" points="${v.map((n,j)=>(20+j*19)+","+(110-n/max*100-i*2)).join(" ")}"/>`).join("")+
+  `</svg><div class="mu">عدد الدروس · <span style="color:var(--ac)">● ${name(0)}</span> <span style="color:#d9822b">● ${name(1)}</span></div>`;
+}
+function calendar(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),log=me().log||{},today=key(now);
+  let h=`<div class="mu">${m+1}/${y} · أخضر: قريتي · أحمر: ضيعتي</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px" dir="ltr">`;
+  h+="<span></span>".repeat((new Date(y,m,1).getDay()+6)%7);
+  for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+    const k=key(new Date(y,m,n)),c=log[k]?"var(--ok)":(me().since&&k>=me().since&&k<today?"var(--no)":"transparent");
+    h+=`<button class="g" style="padding:6px 0;margin:0;background:${c};color:var(--ink);border-color:var(--line)" onclick="showDay('${k}')">${n}</button>`;
+  }
+  return h+"</div>";
+}
+function showDay(k){
+  const l=(me().log||{})[k];
+  $("day").innerHTML=l?l.map((x,i)=>`<p>${k} · حصة ${i+1} · الامتحان ${x.score}/3<br>راجع: <bdi>${x.miss.join(", ")||"والو"}</bdi></p>`).join("")+`<button onclick="start(${l[l.length-1].lesson})">عاود الدرس</button>`:"ما كايناش حصة فهاد النهار.";
+}
+function head(){return `<div class="top"><h1>الطريق إلى ألمانيا</h1><button class="g" onclick="mode()">🌙/☀️</button></div>`}
+function mode(){const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark"}
+if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
+function login(){
+  $("app").innerHTML=head()+`<div class="card"><h2>مرحبا</h2><button class="full" onclick="enter()">دخول بـ Google</button><p class="mu" id="err"></p></div>`;
+}
+function enter(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("err").textContent=e.message)}
+auth.onAuthStateChanged(user=>{
+  if(unsub)unsub();
+  if(!user){D={user:null,u:[]};return login()}
+  const mail=user.email.toLowerCase();
+  unsub=db.collection("users").onSnapshot({includeMetadataChanges:true},q=>{
+    const all=q.docs.map(d=>d.data()), first=D.user===null;
+    const remote=all.find(u=>u.mail===mail);
+    if(!remote&&first&&q.metadata.fromCache)return;
+    const newer=!first&&remote&&(remote.at||0)>(me().at||0);
+    let mine=first||newer?remote:me();
+    const isNew=!mine;
+    if(isNew)mine={...blank(),mail,name:(user.displayName||mail).split(" ")[0],since:key(new Date())};
+    D={user:0,u:[mine,all.find(u=>u.mail!==mail)||blank()]};
+    if(isNew)save();
+    if(!$("board"))home();
+    else if(newer){if(me().s)room();else home()}
+  },()=>{$("app").innerHTML=head()+`<div class="card">هاد الحساب ما عندوش الصلاحية.</div><button onclick="auth.signOut()">خروج</button>`});
+});
+function home(){
+  const a=pct(D.u[0]),b=pct(D.u[1]),gap=Math.abs(a-b);
+  const msg=gap==0?"راكم بحال بحال، السيارة ماشية عادي.":"السيارة كتسنى "+name(a<b?0:1)+" باش تمشيو بجوج.";
+  $("app").innerHTML=head()+`<p>مرحبا ${name(D.user)} 👋</p><button class="full" onclick="start()">${me().s?"كمل الحصة ▶":"ابدا 🚪"}</button>
+  <div class="grid"><div class="card"><h2>الطريق</h2>${map()}<div class="mu">${msg}</div></div>
+  <div><div class="card"><h2>منحنى التقدم (آخر 14 يوم)</h2>${chart()}</div><div class="card"><h2>كالندر الحصص</h2>${calendar()}<div id="day" class="mu"></div></div>
+  ${me().done.length===LESSONS.length?`<div class="card cert"><div>🏅 شهادة تشجيع</div><h2>${name(D.user)}</h2><div class="mu">كملتي الدروس الأولى ديال A1<br>ماشي شهادة رسمية</div></div>`:""}
+  <button class="g full" onclick="auth.signOut()">تسجيل الخروج</button></div></div>`;
+}
+function start(k){if(!me().s){me().s={lesson:k??nextLesson(),step:0,ok:[],miss:[],score:0,sec:0};save()}room()}
+let timer=null,left=0;
+setInterval(()=>{if(D.user!==null&&me().s&&$("clock")&&!document.hidden){me().s.sec++;if(me().s.sec%15==0)save();$("clock").textContent=fmt(me().s.sec)}},1000);
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function say(t){
+  const m=$("snd");
+  if(!window.speechSynthesis){if(m)m.textContent="الصوت ما مدعومش هنا. جرب Safari أو Chrome.";return}
+  const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.8;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("de"));if(v)u.voice=v;
+  u.onerror=()=>{if(m)m.textContent="الصوت ما خدمش. جرب فـSafari."};
+  speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u);
+  if(m)m.textContent="إلا ما سمعتي والو: حيد الوضع الصامت وطلع الصوت.";
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+function room(){
+  clearInterval(timer);
+  const s=me().s;
+  $("app").innerHTML=`<div class="top"><button class="g" onclick="home()">خروج (كيتحفظ)</button><span class="mu">⏱ <span id="clock">${fmt(s.sec)}</span> / 90:00</span></div>
+  <p>👨‍🏫 <span id="talk"></span></p><div class="board" id="board"></div><p class="mu ltr" style="text-align:center">🪑 📚 🪑 📚 🪑</p>`;
+  draw();
+}
+const talk=t=>$("talk").textContent=t, board=h=>$("board").innerHTML=h;
+function next(){me().s.step++;save();draw()}
+function draw(){
+  const s=me().s,n=s.step;
+  const L=lesson();
+  if(n<3){const w=L.words[n];talk("سمع وعاود ورايا.");board(`<div class="de">${w[0]}</div><h2>${w[1]}</h2><button onclick="say(lesson().words[${n}][0])">🔊 سمع</button> <button onclick="next()">التالي</button><p id="snd"></p>`)}
+  else if(n==3){talk("اختار الجواب، وغنصحح ليك دغيا.");board(`<h2>شنو معنى <bdi>${L.words[1][0]}</bdi>؟</h2>${L.words.map((w,i)=>`<button onclick="pick(${i})">${w[1]}</button> `).join("")}<p id="fb"></p>`)}
+  else if(n==4){talk("دابا كتب بيدك.");board(`<h2>كتب بالألمانية: ${L.words[0][1]}</h2><input id="wr" class="ltr" autocapitalize="off" autocomplete="off"><button onclick="write()">صحح</button><p id="fb"></p>`)}
+  else if(n==5){talk("وقت الراحة. شرب شوية ديال الما.");left=30;board(`<div class="de" id="cd">30</div><p>راحة قصيرة (تجريبية)</p><button onclick="next()">كمل</button>`);timer=setInterval(()=>{if(!$("cd"))return clearInterval(timer);$("cd").textContent=--left;if(!left){clearInterval(timer);talk("سالات الراحة، يلا نكملو!")}},1000)}
+  else if(n<9){const q=L.exam[n-6];talk("امتحان: التصحيح فالأخير.");board(`<div class="de" style="font-size:24px">${q[0]}</div>${q[1].map((o,i)=>`<button class="ltr" onclick="exam(${i})">${o}</button> `).join("")}`)}
+  else end();
+}
+const fb=(ok,t)=>{$("fb").innerHTML=(ok?"✓ مزيان! ":"✗ الصواب: ")+t+`<br><button onclick="next()">التالي</button>`};
+function mark(ok,w){const s=me().s;(ok?s.ok:s.miss).push(w);save()}
+function pick(i){if($("fb").textContent)return;const w=lesson().words[1];mark(i==1,w[0]);fb(i==1,w[1])}
+function write(){if($("fb").textContent)return;const w=lesson().words[0][0],ok=$("wr").value.trim()===w;mark(ok,w);fb(ok,w)}
+function exam(i){const s=me().s;if(i==lesson().exam[s.step-6][2])s.score++;next()}
+function end(){
+  const s=me().s;
+  if(!s.counted){s.counted=true;if(!me().done.includes(s.lesson))me().done.push(s.lesson);const k=key(new Date());me().log=me().log||{};(me().log[k]=me().log[k]||[]).push({lesson:s.lesson,score:s.score,miss:[...new Set(s.miss)]});save()}
+  talk("برافو! كملتي الدرس ديال اليوم. كل نهار كيقربك لألمانيا.");
+  board(`<h2>الامتحان: ${s.score}/3</h2><p>عرفتي: <bdi>${[...new Set(s.ok)].join(", ")||"—"}</bdi></p><p>خاص تراجع: <bdi>${[...new Set(s.miss)].join(", ")||"والو"}</bdi></p>
+  <button onclick="again(false)">الدرس الجاي</button> <button onclick="again(true)">عاود هاد الدرس</button> <button onclick="stop()">وقف هنا</button>`);
+}
+function again(repeat){const k=repeat?me().s.lesson:undefined,sec=me().s.sec;me().s=null;start(k);me().s.sec=sec;save();room()}
+function stop(){me().s=null;save();home()}
+</script>
+</body>
+</html>
