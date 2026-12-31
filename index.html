@@ -22,7 +22,7 @@ body{margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:v
 #hdr{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;max-width:520px;margin:auto}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:8px}
-.badge{background:linear-gradient(180deg,#000000 0 33%,#DD0000 33% 66%,#FFCE00 66% 100%);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);font-weight:900;border-radius:12px;padding:7px 10px;font-size:14px;border:1px solid var(--line)}
+.badge{width:40px;height:40px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
 nav{display:flex;gap:4px;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:10px}
 nav button{flex:1;border:0;margin:0;padding:8px 2px;font-size:12px;font-weight:800;background:transparent;color:var(--mu);border-radius:10px;cursor:pointer}
 nav button.active{background:var(--ac);color:#fff}
@@ -41,9 +41,9 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 .pill{background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
 .seg{display:flex;gap:4px;margin:6px 0}.seg button{flex:1;padding:7px;font-size:12px}
 .seg button.active{background:var(--ac);border-color:var(--ac2);color:#fff}
-.board{background:#18181B;color:#F5F5F5;border:5px solid #FFCE00;border-radius:18px;padding:18px;text-align:center;min-height:280px}
+.board{background:#18181B;color:#F5F5F5;border:5px solid var(--ac);border-radius:18px;padding:18px;text-align:center;min-height:280px}
 .board button{background:#F3F7F0;color:#0F172A;border-color:#CBD5E1}
-.board button.p{background:linear-gradient(#FFCE00,#E5B700);color:#111111;border-color:#B38E00}
+.board button.p{background:linear-gradient(#E60000,#B30000);color:#fff;border-color:var(--ac2);box-shadow:0 3px 0 var(--ac2)}
 .board input{width:100%;background:#fff;color:#0F172A;text-align:center;margin:8px 0}
 .de{font-size:28px;font-weight:800;direction:ltr;margin:6px 0}
 .l{direction:ltr;text-align:left}
@@ -61,7 +61,7 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 .knock-hint.pulse{transform:scale(1.16)}
 .door-frame{width:240px;height:360px;position:relative;border:12px solid #2c1a10;border-radius:18px 18px 6px 6px;background:#141416;box-shadow:0 28px 70px rgba(0,0,0,.85)}
 .classroom-inside{position:absolute;inset:0;border-radius:6px;background:radial-gradient(circle at 50% 45%,rgba(255,206,0,.22),#141416 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
-.welcome-banner{background:rgba(221,0,0,.28);border:1.5px solid rgba(255,206,0,.8);color:#FEF3C7;padding:10px 16px;border-radius:14px;font-size:18px;font-weight:900;opacity:0;transform:translateY(12px) scale(.94);transition:all .55s ease}
+.welcome-banner{background:rgba(221,0,0,.28);border:1.5px solid rgba(221,0,0,.85);color:#FEF3C7;padding:10px 16px;border-radius:14px;font-size:18px;font-weight:900;opacity:0;transform:translateY(12px) scale(.94);transition:all .55s ease}
 .door-overlay.open .welcome-banner{opacity:1;transform:translateY(0) scale(1)}
 .door-panel{position:absolute;inset:0;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 9px),linear-gradient(155deg,#8c5a35 0%,#6f4324 52%,#563119 100%);border:2px solid #3f2413;transform-origin:right center;transform:rotateY(0deg);transition:transform 1.35s cubic-bezier(.22,.78,.24,1);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 20px}
 .door-overlay.open .door-panel{transform:rotateY(-108deg)}
@@ -79,7 +79,7 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 <header id="hdr" class="hide">
   <div class="hdr-top">
     <div class="brand">
-      <span class="badge">DE</span>
+      <img class="badge" src="icon.png" alt="الطريق إلى ألمانيا">
       <div>
         <b style="font-size:15px">الطريق إلى ألمانيا</b>
         <div class="mu" style="font-size:11px">Weg nach Deutschland</div>
@@ -204,7 +204,7 @@ function say(x) {
 function loginView() {
   $("hdr").classList.add("hide");
   $("app").innerHTML = `<div class="card" style="text-align:center;margin-top:60px;padding:28px 18px">
-    <div class="badge" style="display:inline-block;font-size:20px;padding:14px 18px;margin-bottom:12px">DE</div>
+    <img class="badge" src="icon.png" alt="الطريق إلى ألمانيا" style="display:inline-block;width:72px;height:72px;margin-bottom:12px">
     <h1>الطريق إلى ألمانيا</h1>
     <p class="mu">Weg nach Deutschland · A1 → C2</p>
     <button class="p full" style="margin-top:16px;padding:14px" onclick="enter()">دخول بـ Google</button>
