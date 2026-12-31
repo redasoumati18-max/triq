@@ -69,6 +69,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);b
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script src="lessons.js"></script>
+<script src="a1b.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 firebase.initializeApp(firebaseConfig);
@@ -80,8 +81,8 @@ ar:{start:"ابدأ الحصة",cont:"أكمل الحصة",home:"الرئيسي�
 de:{start:"Unterricht starten",cont:"Weiterlernen",home:"Start",road:"Der Weg",set:"Einstellungen",today:"Minuten heute",words:"Wörter",les:"Lektionen",prog:"Unser Fortschritt",cal:"Kalender",rest:"Ruhetag",lang:"Sprache",theme:"Hell / Dunkel",out:"Abmelden",next:"Weiter",hear:"Anhören",exit:"Zurück (gespeichert)"}};
 const me=()=>D.u[0],t=k=>({road:"التعلم",words:"المفردات",talk:"التحدث",set:"حسابي"})[k]||T.da[k];
 const save=()=>{const u=me();u.at=Date.now();db.collection("users").doc(u.mail).set(u).catch(()=>alert("ما تحفظش، تأكد من الإنترنت."))};
-const NM=u=>{const m=u?.mail||"";return m.startsWith("redasoumati")?"Reda":m.startsWith("ranya")?"رانيا":""};
-const name=i=>NM(D.u[i])||(NM(D.u[1-i])==="Reda"?"رانيا":"Reda");
+const NM=u=>{const m=u?.mail||"";return m.startsWith("redasoumati")?"Reda":m.startsWith("ranya")?"Rania":""};
+const name=i=>NM(D.u[i])||(NM(D.u[1-i])==="Reda"?"Rania":"Reda");
 const key=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return key(d)};
 const done=u=>LESSONS.filter(l=>(u.done||[]).includes(l.id)).length;
@@ -180,5 +181,6 @@ setInterval(()=>{if(D.user===null||!$("board")||document.hidden)return;const u=m
 <script src="session.js"></script>
 <script src="design.js"></script>
 <script src="gem.js"></script>
+<script src="v5.js"></script>
 </body>
 </html>

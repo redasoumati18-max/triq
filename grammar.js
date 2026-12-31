@@ -12,9 +12,9 @@ const GR=[
 ["ترتيب الجملة والأسئلة","الفعل فالمرتبة التانية. فسؤال نعم/لا الفعل هو الأول.",["Ich komme aus Marokko.","Heute lerne ich.","Woher kommst du?","Kommst du?"],"غلط: Heute ich lerne.",[["اختار الصحيح","Morgen arbeite ich.","Morgen ich arbeite.","Ich morgen arbeite."],["___ heißt du?","Wie","Wo","Wer"],["___ wohnst du?","Wo","Was","Wie"]]]];
 // [العنوان, النص, الترجمة, سؤال, الصحيح, غلط]
 const RD=[
-["Reda","Hallo! Ich heiße Reda. Ich komme aus Tetouan. Ich lerne jeden Tag Deutsch.","سلام! سميتي رضا. أنا من تطوان. كنتعلم الألمانية كل نهار.","Woher kommt Reda?","Aus Tetouan","Aus Berlin"],
-["Ranias Tag","Rania steht um sieben Uhr auf. Sie trinkt Tee und isst Brot. Dann lernt sie Deutsch.","رانيا كتفيق مع السبعة. كتشرب أتاي وكتاكل الخبز. من بعد كتقرا الألمانية.","Was trinkt Rania?","Tee","Kaffee"],
-["Eine E-Mail","Liebe Sara, am Sonntag habe ich Zeit. Kommst du zu mir? Wir kochen zusammen. Viele Grüße, Rania","عزيزتي سارة، نهار الحد عندي الوقت. تجي عندي؟ نطيبو مجموعين. تحياتي، رانيا","Wann hat Rania Zeit?","Am Sonntag","Am Montag"]];
+["Reda","Hallo! Ich heiße Reda. Ich komme aus Tetouan. Ich lerne jeden Tag Deutsch.","سلام! سميتي Reda. أنا من تطوان. كنتعلم الألمانية كل نهار.","Woher kommt Reda?","Aus Tetouan","Aus Berlin"],
+["Ranias Tag","Rania steht um sieben Uhr auf. Sie trinkt Tee und isst Brot. Dann lernt sie Deutsch.","Rania كتفيق مع السبعة. كتشرب أتاي وكتاكل الخبز. من بعد كتقرا الألمانية.","Was trinkt Rania?","Tee","Kaffee"],
+["Eine E-Mail","Liebe Sara, am Sonntag habe ich Zeit. Kommst du zu mir? Wir kochen zusammen. Viele Grüße, Rania","عزيزتي سارة، نهار الحد عندي الوقت. تجي عندي؟ نطيبو مجموعين. تحياتي، Rania","Wann hat Rania Zeit?","Am Sonntag","Am Montag"]];
 const WR=[["قدم راسك فـ3 جمل.","Ich heiße Reda. Ich komme aus Marokko. Ich wohne in Tetouan."],["كتب على عائلتك فجوج جمل.","Das ist meine Familie. Ich habe einen Bruder."],["عرض صاحبك يشرب أتاي.","Hallo Ali, möchtest du Tee? Komm am Freitag! Viele Grüße"]];
 const page=(h,b)=>{app(`<div id="stay"><button onclick="show('road')">رجع</button><h1>${h}</h1>${b}</div>`);scrollTo(0,0)};
 function gram(i){const g=GR[i];page(g[0],card(g[0],`<p>${g[1]}</p>${g[2].map(x=>`<p><bdi>${x}</bdi></p>`).join("")}<p>⚠️ ${g[3]}</p>`)+g[4].map((q,n)=>`<div class="card"><p><bdi>${q[0]}</bdi></p>${mix(q.slice(1)).map(o=>`<button class="full" onclick="ans(this,${i},${n})"><bdi>${o}</bdi></button>`).join("")}</div>`).join(""));GA=[]}
