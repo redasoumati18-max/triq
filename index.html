@@ -54,6 +54,25 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 .hide{display:none!important}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal>.card{width:100%;max-width:420px;margin:0}
+
+.door-overlay{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at center,#1d2d2a 0%,#070b14 82%);perspective:1300px;opacity:1;transition:opacity .5s ease}
+.door-overlay.off{opacity:0;pointer-events:none}
+.knock-hint{font-size:18px;font-weight:900;color:#FDE68A;min-height:26px;transition:transform .12s ease}
+.knock-hint.pulse{transform:scale(1.16)}
+.door-frame{width:240px;height:360px;position:relative;border:12px solid #2c1a10;border-radius:18px 18px 6px 6px;background:#111d1a;box-shadow:0 28px 70px rgba(0,0,0,.78)}
+.classroom-inside{position:absolute;inset:0;border-radius:6px;background:radial-gradient(circle at 50% 45%,rgba(52,211,153,.32),#0f241f 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
+.welcome-banner{background:rgba(16,185,129,.22);border:1.5px solid rgba(52,211,153,.65);color:#ECFDF5;padding:10px 16px;border-radius:14px;font-size:18px;font-weight:900;opacity:0;transform:translateY(12px) scale(.94);transition:all .55s ease}
+.door-overlay.open .welcome-banner{opacity:1;transform:translateY(0) scale(1)}
+.door-panel{position:absolute;inset:0;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 9px),linear-gradient(155deg,#8c5a35 0%,#6f4324 52%,#563119 100%);border:2px solid #3f2413;transform-origin:right center;transform:rotateY(0deg);transition:transform 1.35s cubic-bezier(.22,.78,.24,1);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 20px}
+.door-overlay.open .door-panel{transform:rotateY(-108deg)}
+.door-overlay.shake .door-panel{animation:knockShake .13s ease}
+@keyframes knockShake{0%{transform:translateX(0) rotateY(0deg)}35%{transform:translateX(-4px) rotateY(-2deg)}70%{transform:translateX(3px) rotateY(1deg)}100%{transform:translateX(0) rotateY(0deg)}}
+.door-win{width:100%;height:96px;border-radius:10px;background:linear-gradient(135deg,rgba(254,243,199,.38),rgba(203,213,225,.18));border:4px solid #3e2313}
+.door-plate{background:linear-gradient(180deg,#fde68a,#d97706);color:#2c1a10;font-weight:900;font-size:16px;padding:5px 22px;border-radius:8px;border:1px solid #92400e}
+.door-lower{width:100%;height:110px;position:relative;border:3px solid rgba(44,26,16,.55);border-radius:8px}
+.lockplate{position:absolute;left:-10px;top:24px;width:16px;height:52px;border-radius:6px;background:linear-gradient(180deg,#fde68a,#b45309);border:1px solid #78350f}
+.knob{position:absolute;left:-18px;top:38px;width:24px;height:12px;border-radius:99px;background:linear-gradient(180deg,#fef08a,#d97706)}
+
 </style>
 </head>
 <body>
@@ -81,6 +100,23 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 </header>
 <main id="app"></main>
 <div id="modal-root"></div>
+<div id="door" class="door-overlay off">
+  <div id="knockHint" class="knock-hint"></div>
+  <div class="door-frame">
+    <div class="classroom-inside">
+      <div style="font-size:44px">👨‍🏫</div>
+      <div class="welcome-banner">مرحبا بك في القسم</div>
+    </div>
+    <div class="door-panel">
+      <div class="door-win"></div>
+      <div class="door-plate">القسم</div>
+      <div class="door-lower">
+        <div class="lockplate"></div>
+        <div class="knob"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -409,11 +445,87 @@ function start(id) {
   if (invalid || id) {
     buildSession(u, id);
   }
-  room();
+  playDoorSequence(room);
 }
 
 const curL = () => LESSONS.find(l => l.id === me().s.id) || LESSONS[0];
 const curW = w => allW.find(x => x[0] === w);
+
+
+let doorTimers = [], actx = null;
+function getCtx(){
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  } catch(e) { return null; }
+}
+function playKnock(){
+  const ctx = getCtx(); if (!ctx) return;
+  try {
+    const t = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(175, t);
+    osc.frequency.exponentialRampToValueAtTime(68, t + 0.08);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.32, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.11);
+  } catch(e) {}
+}
+function playLatch(){
+  const ctx = getCtx(); if (!ctx) return;
+  try {
+    [0, 0.055].forEach((off, i) => {
+      const t = ctx.currentTime + off, osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(i ? 920 : 1250, t);
+      osc.frequency.exponentialRampToValueAtTime(240, t + 0.03);
+      g.gain.setValueAtTime(0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.05);
+    });
+  } catch(e) {}
+}
+function playDoorOpen(){
+  const ctx = getCtx(); if (!ctx) return;
+  try {
+    const t0 = ctx.currentTime, len = Math.floor(ctx.sampleRate * 0.9), buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const flt = ctx.createBiquadFilter(); flt.type = "lowpass";
+    flt.frequency.setValueAtTime(220, t0); flt.frequency.exponentialRampToValueAtTime(520, t0 + 0.4); flt.frequency.exponentialRampToValueAtTime(160, t0 + 0.9);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.001, t0); g.gain.linearRampToValueAtTime(0.12, t0 + 0.2); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.9);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start(t0);
+    [0.08, 0.34, 0.62].forEach((d, i) => {
+      const t = t0 + d, o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = "triangle"; const b = 360 + i * 45;
+      o.frequency.setValueAtTime(b, t); o.frequency.exponentialRampToValueAtTime(b * 0.86, t + 0.14);
+      og.gain.setValueAtTime(0.001, t); og.gain.linearRampToValueAtTime(0.035, t + 0.03); og.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + 0.17);
+    });
+  } catch(e) {}
+}
+function playDoorSequence(onDone){
+  doorTimers.forEach(clearTimeout); doorTimers = [];
+  getCtx();
+  const door = $("door"), hint = $("knockHint");
+  if (!door || !hint) return onDone();
+  door.classList.remove("off", "open", "shake");
+  hint.textContent = "دق... دق... دق...";
+  void door.offsetWidth;
+  [250, 500, 750, 1250, 1500, 1750].forEach(ms => doorTimers.push(setTimeout(() => {
+    playKnock();
+    door.classList.remove("shake"); hint.classList.remove("pulse");
+    void door.offsetWidth;
+    door.classList.add("shake"); hint.classList.add("pulse");
+  }, ms)));
+  doorTimers.push(setTimeout(() => { hint.textContent = ""; playLatch(); }, 2150));
+  doorTimers.push(setTimeout(() => { door.classList.add("open"); playDoorOpen(); }, 2280));
+  doorTimers.push(setTimeout(() => { door.classList.add("off"); onDone(); }, 3850));
+}
 
 function room() {
   $("hdr").classList.add("hide");
