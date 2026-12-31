@@ -1,4 +1,4 @@
-const CACHE = "triq-almaniya-v5";
+const CACHE = "triq-almaniya-v7";
 self.addEventListener("install", e => {
   self.skipWaiting();
 });
@@ -10,7 +10,5 @@ self.addEventListener("activate", e => {
   );
 });
 self.addEventListener("fetch", e => {
-  e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request))
-  );
+  e.respondWith(fetch(e.request, { cache: "no-store" }).catch(() => caches.match(e.request)));
 });
