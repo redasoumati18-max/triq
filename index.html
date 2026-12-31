@@ -40,7 +40,7 @@ const T={
 da:{start:"ابدا الحصة",cont:"كمل الحصة",home:"الرئيسية",road:"الطريق",set:"الإعدادات",today:"دقايق اليوم",words:"الكلمات",les:"الدروس",prog:"التقدم ديالنا",cal:"الكالندر",rest:"نهار الراحة",lang:"اللغة",theme:"ليلي / نهاري",out:"خروج",next:"التالي",hear:"سمع",exit:"خرج (كيتحفظ)"},
 ar:{start:"ابدأ الحصة",cont:"أكمل الحصة",home:"الرئيسية",road:"الطريق",set:"الإعدادات",today:"دقائق اليوم",words:"الكلمات",les:"الدروس",prog:"تقدمنا",cal:"التقويم",rest:"يوم الراحة",lang:"اللغة",theme:"ليلي / نهاري",out:"تسجيل الخروج",next:"التالي",hear:"استمع",exit:"خروج (يُحفظ)"},
 de:{start:"Unterricht starten",cont:"Weiterlernen",home:"Start",road:"Der Weg",set:"Einstellungen",today:"Minuten heute",words:"Wörter",les:"Lektionen",prog:"Unser Fortschritt",cal:"Kalender",rest:"Ruhetag",lang:"Sprache",theme:"Hell / Dunkel",out:"Abmelden",next:"Weiter",hear:"Anhören",exit:"Zurück (gespeichert)"}};
-const me=()=>D.u[0],t=k=>T[me()?.lang||"da"][k];
+const me=()=>D.u[0],t=k=>({road:"التعلم",words:"المفردات",talk:"التحدث",set:"حسابي"})[k]||T.da[k];
 const save=()=>{const u=me();u.at=Date.now();db.collection("users").doc(u.mail).set(u).catch(()=>alert("ما تحفظش، تأكد من الإنترنت."))};
 const NM=u=>{const m=u?.mail||"";return m.startsWith("redasoumati")?"Reda":m.startsWith("ranya")?"رانيا":""};
 const name=i=>NM(D.u[i])||(NM(D.u[1-i])==="Reda"?"رانيا":"Reda");
@@ -66,15 +66,15 @@ auth.onAuthStateChanged(user=>{
   if(mine.s&&mine.s.v!==2)mine.s=null;
   D={user:0,u:[mine,all.find(u=>u.mail!==mail)||{done:[]}]};
   if(!remote&&first)save();
-  if(!$("board"))show(tab);else if(newer)me().s?room():show("home");
+  if(!$("board")&&!$("stay"))show(tab);else if(newer)me().s?room():show("home");
  },()=>app(`<div class="card">هاد الحساب ما عندوش الصلاحية.<button onclick="auth.signOut()">${"خروج"}</button></div>`));
 });
 function show(p){tab=p;const u=me();
- const nav=`<nav>${["home","road","set"].map(k=>`<button onclick="show('${k}')" style="color:var(--${k==p?"ac":"mu"})">${t(k)}</button>`).join("")}</nav>`;
- app((p=="home"?home():p=="road"?road():`<h1>${t("set")}</h1><div class="card"><h2>${t("lang")}</h2><select class="full" onchange="me().lang=this.value;save();show('set')">${[["da","الدارجة"],["ar","العربية الفصحى"],["de","Deutsch"]].map(([v,n])=>`<option value="${v}" ${(u.lang||"da")==v?"selected":""}>${n}</option>`).join("")}</select>
+ const nav=`<nav>${["home","road","words","talk","set"].map(k=>`<button onclick="show('${k}')" style="color:var(--${k==p?"ac":"mu"})">${t(k)}</button>`).join("")}</nav>`;
+ app((p=="home"?home():p=="road"?road():p=="words"?words():p=="talk"?talkP():`<h1>${t("set")}</h1><div class="card"><h2>${t("lang")}</h2><select class="full" onchange="me().lang=this.value;save();show('set')">${[["da","الدارجة"],["ar","العربية الفصحى"],["en","English"],["de","Deutsch"]].map(([v,n])=>`<option value="${v}" ${(u.lang||"da")==v?"selected":""}>${n}</option>`).join("")}</select>
  <h2>${t("rest")}</h2><select class="full" onchange="me().rest=+this.value;save()"><option value="-1">—</option>${["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].map((n,i)=>`<option value="${i}" ${u.rest===i?"selected":""}>${n}</option>`).join("")}</select>
  <button class="full" onclick="theme()">${t("theme")}</button><button class="full" onclick="auth.signOut()">${t("out")}</button></div>
- <div class="card"><h2>البلاغات على الأخطاء</h2><div class="mu">${u.reports.map(r=>`<bdi>${r}</bdi>`).join("<br>")||"والو"}</div></div>`)+nav);
+ ${backup()}<div class="card"><h2>البلاغات على الأخطاء</h2><div class="mu">${u.reports.map(r=>`<bdi>${r}</bdi>`).join("<br>")||"والو"}</div></div>`)+nav);
 }
 function home(){const u=me(),now=new Date(),y=now.getFullYear(),m=now.getMonth();
  let c="<span></span>".repeat((new Date(y,m,1).getDay()+6)%7);
@@ -82,7 +82,7 @@ function home(){const u=me(),now=new Date(),y=now.getFullYear(),m=now.getMonth()
   const col=u.log[k]?"var(--ok)":k>=u.since&&k<key()&&d.getDay()!==u.rest?"var(--no)":"var(--card)";
   c+=`<button style="background:${col}" onclick="day('${k}')">${n}</button>`}
  return `<h1>مرحبا ${name(0)} 👋</h1><button class="p full" style="padding:18px;font-size:20px" onclick="start()">${u.s?t("cont"):t("start")} ▶</button>
- <div class="row">${[[t("today"),Math.floor((u.time[key()]||0)/60)+"/90"],[t("les"),done(u)],[t("words"),Object.keys(u.srs).length]].map(([a,b])=>`<div class="card"><h1 style="margin:0">${b}</h1><span class="mu">${a}</span></div>`).join("")}</div>
+ <div class="row">${[[t("today"),Math.floor((u.time[key()]||0)/60)+"/90"],[t("les"),done(u)],[T.da.words,Object.keys(u.srs).length]].map(([a,b])=>`<div class="card"><h1 style="margin:0">${b}</h1><span class="mu">${a}</span></div>`).join("")}</div>
  <div class="card"><h2>${t("prog")} (A1 — ${LESSONS.length} دروس واجدة)</h2>${[0,1].map(i=>`<div class="mu">${name(i)}: ${done(D.u[i])}</div><div class="bar"><i style="width:${done(D.u[i])/LESSONS.length*100}%"></i></div>`).join("")}</div>
  <div class="card"><h2>${t("cal")} ${m+1}/${y}</h2><div class="cal">${c}</div><div id="day" class="mu"></div></div>`}
 function day(k){$("day").innerHTML=(me().log[k]||[]).map(x=>{const l=LESSONS.find(l=>l.id===x.lesson);return l?`<p>${l.t}: ${x.score}/${x.total} <button onclick="start('${l.id}')">عاود</button></p>`:""}).join("")||"ما كايناش حصة."}
@@ -133,5 +133,10 @@ const fmt=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
 function clock(){if($("clock"))$("clock").textContent=fmt(me().time[key()]||0)+" / 90:00"}
 setInterval(()=>{if(D.user===null||!$("board")||document.hidden)return;const u=me(),k=key();u.time[k]=(u.time[k]||0)+1;if(u.time[k]%15==0)save();clock()},1000);
 </script>
+<script src="more.js"></script>
+<script src="grammar.js"></script>
+<script src="extra.js"></script>
+<script src="en.js"></script>
+<script src="ar.js"></script>
 </body>
 </html>
