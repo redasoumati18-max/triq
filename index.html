@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,139 +7,508 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="الطريق إلى ألمانيا">
+<meta name="theme-color" content="#10B981">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#1b2230;--mu:#6b7280;--ac:#16708f;--line:#e3e6ea;--ok:#2e8f62;--no:#c0504a}
-[data-theme=dark]{--bg:#11151d;--card:#1b212d;--ink:#eef1f6;--mu:#98a2b3;--ac:#3ba6c6;--line:#2a3242}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 12px 90px}
-main{max-width:620px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
-h1{font-size:21px}h2{font-size:16px;margin:0 0 8px}.mu{color:var(--mu);font-size:14px}
-button,input,select{font:inherit;border-radius:12px;padding:11px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{margin:4px 0;cursor:pointer}.p{background:var(--ac);border-color:var(--ac);color:#fff}.full{display:block;width:100%}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.row>.card{flex:1;text-align:center;margin:4px 0}
-.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--ac)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0;margin:0}
-.board{background:#22473a;color:#f3f7f0;border:7px solid #8a6238;border-radius:14px;padding:18px;text-align:center;min-height:300px}
-.board button{background:#f3f7f0;color:#1b2230}.board input{width:100%;background:#fff;color:#1b2230;text-align:center}
-.de{font-size:30px;font-weight:700;direction:ltr}.l{direction:ltr}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr}.cal button{padding:6px 0;margin:0}
+:root{
+  --bg:#F4F7F6;--card:#FFFFFF;--sf:#EEF2F1;--ink:#0F172A;--mu:#64748B;
+  --ac:#10B981;--ac2:#059669;--line:#DCE5E2;--ok:#10B981;--no:#F43F5E;--warn:#F59E0B;
+}
+[data-theme="dark"]{
+  --bg:#0B1120;--card:#131C31;--sf:#1E293B;--ink:#F8FAFC;--mu:#94A3B8;
+  --ac:#10B981;--ac2:#059669;--line:#263349;--ok:#10B981;--no:#F43F5E;--warn:#F59E0B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding:0 0 36px;line-height:1.5}
+#hdr{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;max-width:520px;margin:auto}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px}
+.badge{background:linear-gradient(135deg,#34D399,#059669);color:#fff;font-weight:900;border-radius:12px;padding:7px 10px;font-size:14px}
+nav{display:flex;gap:4px;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:10px}
+nav button{flex:1;border:0;margin:0;padding:8px 2px;font-size:12px;font-weight:800;background:transparent;color:var(--mu);border-radius:10px;cursor:pointer}
+nav button.active{background:var(--ac);color:#fff}
+main{max-width:520px;margin:auto;padding:12px 14px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 24px -16px rgba(0,0,0,.45)}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
+button,input,select,textarea{font:inherit;border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
+button{margin:3px 0;cursor:pointer;font-weight:700}
+.p{background:linear-gradient(#34D399,#10B981);border-color:var(--ac2);color:#fff;font-weight:900;box-shadow:0 3px 0 var(--ac2)}
+.p:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ac2)}
+.full{display:block;width:100%}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.row>.stat{flex:1;text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:10px 6px}
+.bar{height:9px;background:var(--sf);border-radius:9px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#10B981,#34D399);transition:width .3s}
+.pill{background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+.seg{display:flex;gap:4px;margin:6px 0}.seg button{flex:1;padding:7px;font-size:12px}
+.seg button.active{background:var(--ac);border-color:var(--ac2);color:#fff}
+.board{background:#16302B;color:#F3F7F0;border:5px solid #263349;border-radius:18px;padding:18px;text-align:center;min-height:280px}
+.board button{background:#F3F7F0;color:#0F172A;border-color:#CBD5E1}
+.board button.p{background:linear-gradient(#34D399,#10B981);color:#fff;border-color:#059669}
+.board input{width:100%;background:#fff;color:#0F172A;text-align:center;margin:8px 0}
+.de{font-size:28px;font-weight:800;direction:ltr;margin:6px 0}
+.l{direction:ltr;text-align:left}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr}
+.cal button{padding:8px 0;margin:0;font-size:13px}
+.ok{background:var(--ok)!important;color:#fff!important;border-color:var(--ac2)!important}
+.no{background:var(--no)!important;color:#fff!important;border-color:var(--no)!important}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal>.card{width:100%;max-width:420px;margin:0}
 </style>
 </head>
 <body>
+<header id="hdr" class="hide">
+  <div class="hdr-top">
+    <div class="brand">
+      <span class="badge">DE</span>
+      <div>
+        <b style="font-size:15px">الطريق إلى ألمانيا</b>
+        <div class="mu" style="font-size:11px">Weg nach Deutschland</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span class="pill" id="hst">🔥 0</span>
+      <button onclick="theme()" style="padding:6px 9px;margin:0">🌓</button>
+    </div>
+  </div>
+  <nav id="nav">
+    <button data-tab="home" onclick="show('home')">الرئيسية</button>
+    <button data-tab="road" onclick="show('road')">الطريق</button>
+    <button data-tab="words" onclick="show('words')">المفردات</button>
+    <button data-tab="cal" onclick="show('cal')">التقويم</button>
+    <button data-tab="set" onclick="show('set')">الإعدادات</button>
+  </nav>
+</header>
 <main id="app"></main>
+<div id="modal-root"></div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script src="lessons.js"></script>
 <script>
-const $=i=>document.getElementById(i);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const mix = a => {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const key = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return key(d); };
+const fmt = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+const normDe = x => String(x || "").trim().replace(/[.!?]$/g, "").toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss");
+const normSearch = x => normDe(x).replace(/[أإآ]/g, "ا");
+
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();db.enablePersistence().catch(()=>{});
-let D={user:null,u:[]},unsub,tab="home";
-const T={
-da:{start:"ابدا الحصة",cont:"كمل الحصة",home:"الرئيسية",road:"الطريق",set:"الإعدادات",today:"دقايق اليوم",words:"الكلمات",les:"الدروس",prog:"التقدم ديالنا",cal:"الكالندر",rest:"نهار الراحة",lang:"اللغة",theme:"ليلي / نهاري",out:"خروج",next:"التالي",hear:"سمع",exit:"خرج (كيتحفظ)"},
-ar:{start:"ابدأ الحصة",cont:"أكمل الحصة",home:"الرئيسية",road:"الطريق",set:"الإعدادات",today:"دقائق اليوم",words:"الكلمات",les:"الدروس",prog:"تقدمنا",cal:"التقويم",rest:"يوم الراحة",lang:"اللغة",theme:"ليلي / نهاري",out:"تسجيل الخروج",next:"التالي",hear:"استمع",exit:"خروج (يُحفظ)"},
-de:{start:"Unterricht starten",cont:"Weiterlernen",home:"Start",road:"Der Weg",set:"Einstellungen",today:"Minuten heute",words:"Wörter",les:"Lektionen",prog:"Unser Fortschritt",cal:"Kalender",rest:"Ruhetag",lang:"Sprache",theme:"Hell / Dunkel",out:"Abmelden",next:"Weiter",hear:"Anhören",exit:"Zurück (gespeichert)"}};
-const me=()=>D.u[0],t=k=>({road:"التعلم",words:"المفردات",talk:"التحدث",set:"حسابي"})[k]||T.da[k];
-const save=()=>{const u=me();u.at=Date.now();db.collection("users").doc(u.mail).set(u).catch(()=>alert("ما تحفظش، تأكد من الإنترنت."))};
-const NM=u=>{const m=u?.mail||"";return m.startsWith("redasoumati")?"Reda":m.startsWith("ranya")?"رانيا":""};
-const name=i=>NM(D.u[i])||(NM(D.u[1-i])==="Reda"?"رانيا":"Reda");
-const key=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return key(d)};
-const done=u=>LESSONS.filter(l=>(u.done||[]).includes(l.id)).length;
-const allW=LESSONS.flatMap(l=>l.w);
-const mix=a=>[...a].sort(()=>Math.random()-.5);
-try{document.documentElement.dataset.theme=localStorage.th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}
-function theme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";try{localStorage.th=r.dataset.theme}catch(e){}}
-const app=h=>$("app").innerHTML=h;
-const login=()=>app(`<div class="card" style="text-align:center;margin-top:60px"><img src="icon.png" width="110" style="border-radius:24px"><h1>الطريق إلى ألمانيا</h1><button class="p full" onclick="enter()">دخول بـ Google</button><p class="mu" id="err"></p></div>`);
-const enter=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("err").textContent=e.message);
-auth.onAuthStateChanged(user=>{
- if(unsub)unsub();D={user:null,u:[]};if(!user)return login();
- const mail=user.email.toLowerCase();
- unsub=db.collection("users").onSnapshot({includeMetadataChanges:true},q=>{
-  const all=q.docs.map(d=>d.data()),remote=all.find(u=>u.mail===mail),first=D.user===null;
-  if(!remote&&first&&q.metadata.fromCache)return;
-  const newer=!first&&remote&&(remote.at||0)>(me().at||0);
-  const mine=first||newer?(remote||{mail,done:[],log:{},since:key()}):me();
-  for(const [k,v] of [["done",[]],["log",{}],["srs",{}],["time",{}],["reports",[]]])mine[k]=mine[k]||v;
-  if(mine.s&&mine.s.v!==2)mine.s=null;
-  D={user:0,u:[mine,all.find(u=>u.mail!==mail)||{done:[]}]};
-  if(!remote&&first)save();
-  if(!$("board")&&!$("stay"))show(tab);else if(newer)me().s?room():show("home");
- },()=>app(`<div class="card">هاد الحساب ما عندوش الصلاحية.<button onclick="auth.signOut()">${"خروج"}</button></div>`));
+const auth = firebase.auth(), db = firebase.firestore();
+db.enablePersistence().catch(() => {});
+
+let D = { user: null, u: [] }, unsub = null, tab = "home", RG = "w", CM = 0, QW = "";
+const allW = LESSONS.flatMap(l => l.w);
+const me = () => D.u[0] || { mail: "", done: [], log: {}, srs: {}, time: {}, reports: [], lang: "da", rate: 0.85, rest: -1, since: key() };
+const doneCount = u => LESSONS.filter(l => (u.done || []).includes(l.id)).length;
+const NM = u => { const m = (u?.mail || "").toLowerCase(); return m.startsWith("redasoumati") ? "Reda" : m.startsWith("ranya") ? "رانيا" : (u?.mail ? u.mail.split("@")[0] : ""); };
+const name = i => NM(D.u[i]) || (NM(D.u[1 - i]) === "Reda" ? "رانيا" : "Reda");
+const due = () => Object.keys(me().srs || {}).filter(w => me().srs[w][1] <= key() && allW.some(x => x[0] === w));
+
+function streak() {
+  const u = me(); let c = 0;
+  for (let i = 0; i < 365; i++) {
+    const k = plus(-i);
+    if ((u.log[k] && u.log[k].length) || (u.time[k] || 0) >= 60) c++;
+    else if (i > 0) break;
+  }
+  return c;
+}
+
+const T = {
+  da: { start:"ابدا الحصة", cont:"كمل الحصة", home:"الرئيسية", road:"الطريق", words:"المفردات", cal:"التقويم", set:"الإعدادات", today:"دقايق اليوم", les:"الدروس", prog:"التقدم ديالنا", rest:"نهار الراحة", lang:"اللغة", theme:"ليلي / نهاري", out:"خروج", next:"التالي", hear:"سمع الكلمة", hearS:"سماع الجملة", exit:"خرج (كيتحفظ)", rate:"سرعة النطق" },
+  ar: { start:"ابدأ الحصة", cont:"أكمل الحصة", home:"الرئيسية", road:"الطريق", words:"المفردات", cal:"التقويم", set:"الإعدادات", today:"دقائق اليوم", les:"الدروس", prog:"تقدمنا", rest:"يوم الراحة", lang:"اللغة", theme:"ليلي / نهاري", out:"تسجيل الخروج", next:"التالي", hear:"استمع للكلمة", hearS:"سماع الجملة", exit:"خروج (يُحفظ)", rate:"سرعة النطق" },
+  de: { start:"Unterricht starten", cont:"Weiterlernen", home:"Start", road:"Der Weg", words:"Wörter", cal:"Kalender", set:"Einstellungen", today:"Minuten heute", les:"Lektionen", prog:"Unser Fortschritt", rest:"Ruhetag", lang:"Sprache", theme:"Hell / Dunkel", out:"Abmelden", next:"Weiter", hear:"Wort hören", hearS:"Satz hören", exit:"Zurück (gespeichert)", rate:"Sprechtempo" }
+};
+const t = k => (T[me().lang === "ar" ? "ar" : me().lang === "de" ? "de" : "da"][k]) || T.da[k];
+
+function save() {
+  const u = me();
+  if (!u.mail) return;
+  u.at = Date.now();
+  db.collection("users").doc(u.mail).set(u, { merge: true }).catch(() => {
+    try { localStorage.setItem("triq_backup_" + u.mail, JSON.stringify(u)); } catch(e) {}
+  });
+}
+
+try {
+  document.documentElement.dataset.theme = localStorage.th || "dark";
+} catch(e) {}
+function theme() {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.th = r.dataset.theme; } catch(e) {}
+}
+
+function say(x) {
+  if (!window.speechSynthesis || !x) return;
+  try {
+    const s = speechSynthesis;
+    const u = new SpeechSynthesisUtterance(x);
+    u.lang = "de-DE";
+    const v = s.getVoices().filter(v => (v.lang || "").startsWith("de"));
+    u.voice = v.find(v => /premium|enhanced/i.test(v.name + v.voiceURI)) || v[0] || null;
+    u.rate = me().rate || 0.85;
+    s.cancel();
+    s.speak(u);
+  } catch(e) {}
+}
+
+function loginView() {
+  $("hdr").classList.add("hide");
+  $("app").innerHTML = `<div class="card" style="text-align:center;margin-top:60px;padding:28px 18px">
+    <div class="badge" style="display:inline-block;font-size:20px;padding:14px 18px;margin-bottom:12px">DE</div>
+    <h1>الطريق إلى ألمانيا</h1>
+    <p class="mu">Weg nach Deutschland · A1 → C2</p>
+    <button class="p full" style="margin-top:16px;padding:14px" onclick="enter()">دخول بـ Google</button>
+    <p class="mu" id="err" style="color:var(--no);margin-top:10px"></p>
+  </div>`;
+}
+
+function enter() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).catch(err => {
+    if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+      auth.signInWithRedirect(provider);
+    } else {
+      $("err").textContent = err.message || "وقع خطأ في تسجيل الدخول";
+    }
+  });
+}
+
+auth.onAuthStateChanged(user => {
+  if (unsub) { unsub(); unsub = null; }
+  D = { user: null, u: [] };
+  if (!user) return loginView();
+  const mail = user.email.toLowerCase();
+  unsub = db.collection("users").onSnapshot({ includeMetadataChanges: true }, q => {
+    const all = q.docs.map(d => d.data());
+    const remote = all.find(u => (u.mail || "").toLowerCase() === mail);
+    const first = D.user === null;
+    if (!remote && first && q.metadata.fromCache) return;
+    const newer = !first && remote && (remote.at || 0) > (me().at || 0);
+    const mine = first || newer ? (remote || { mail, done: [], log: {}, srs: {}, time: {}, reports: [], lang: "da", rate: 0.85, rest: -1, since: key() }) : me();
+    mine.mail = mail;
+    for (const [k, v] of [["done",[]],["log",{}],["srs",{}],["time",{}],["reports",[]]]) mine[k] = mine[k] || v;
+    if (mine.s && mine.s.v !== 2) mine.s = null;
+    D = { user: 0, u: [mine, all.find(u => (u.mail || "").toLowerCase() !== mail) || { done: [], log: {}, time: {} }] };
+    if (!remote && first) save();
+    if (!$("board") && !$("stay")) show(tab);
+    else if (newer) me().s ? room() : show("home");
+  }, () => {
+    $("hdr").classList.add("hide");
+    $("app").innerHTML = `<div class="card">هاد الحساب ما عندوش الصلاحية.<button class="full" onclick="auth.signOut()">خروج</button></div>`;
+  });
 });
-function show(p){tab=p;const u=me();
- const nav=`<nav>${["home","road","words","talk","set"].map(k=>`<button onclick="show('${k}')" style="color:var(--${k==p?"ac":"mu"})">${t(k)}</button>`).join("")}</nav>`;
- app((p=="home"?home():p=="road"?road():p=="words"?words():p=="talk"?talkP():`<h1>${t("set")}</h1><div class="card"><h2>${t("lang")}</h2><select class="full" onchange="me().lang=this.value;save();show('set')">${[["da","الدارجة"],["ar","العربية الفصحى"],["en","English"],["de","Deutsch"]].map(([v,n])=>`<option value="${v}" ${(u.lang||"da")==v?"selected":""}>${n}</option>`).join("")}</select>
- <h2>${t("rest")}</h2><select class="full" onchange="me().rest=+this.value;save()"><option value="-1">—</option>${["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].map((n,i)=>`<option value="${i}" ${u.rest===i?"selected":""}>${n}</option>`).join("")}</select>
- <button class="full" onclick="theme()">${t("theme")}</button><button class="full" onclick="auth.signOut()">${t("out")}</button></div>
- ${backup()}<div class="card"><h2>البلاغات على الأخطاء</h2><div class="mu">${u.reports.map(r=>`<bdi>${r}</bdi>`).join("<br>")||"والو"}</div></div>`)+nav);
+
+function show(p) {
+  tab = p;
+  $("hdr").classList.remove("hide");
+  $("hst").textContent = "🔥 " + streak();
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === p));
+  const u = me();
+  if (p === "home") $("app").innerHTML = homeView();
+  else if (p === "road") $("app").innerHTML = roadView();
+  else if (p === "words") $("app").innerHTML = wordsView();
+  else if (p === "cal") $("app").innerHTML = calView();
+  else $("app").innerHTML = setView(u);
 }
-function home(){const u=me(),now=new Date(),y=now.getFullYear(),m=now.getMonth();
- let c="<span></span>".repeat((new Date(y,m,1).getDay()+6)%7);
- for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=new Date(y,m,n),k=key(d);
-  const col=u.log[k]?"var(--ok)":k>=u.since&&k<key()&&d.getDay()!==u.rest?"var(--no)":"var(--card)";
-  c+=`<button style="background:${col}" onclick="day('${k}')">${n}</button>`}
- return `<h1>مرحبا ${name(0)} 👋</h1><button class="p full" style="padding:18px;font-size:20px" onclick="start()">${u.s?t("cont"):t("start")} ▶</button>
- <div class="row">${[[t("today"),Math.floor((u.time[key()]||0)/60)+"/90"],[t("les"),done(u)],[T.da.words,Object.keys(u.srs).length]].map(([a,b])=>`<div class="card"><h1 style="margin:0">${b}</h1><span class="mu">${a}</span></div>`).join("")}</div>
- <div class="card"><h2>${t("prog")} (A1 — ${LESSONS.length} دروس واجدة)</h2>${[0,1].map(i=>`<div class="mu">${name(i)}: ${done(D.u[i])}</div><div class="bar"><i style="width:${done(D.u[i])/LESSONS.length*100}%"></i></div>`).join("")}</div>
- <div class="card"><h2>${t("cal")} ${m+1}/${y}</h2><div class="cal">${c}</div><div id="day" class="mu"></div></div>`}
-function day(k){$("day").innerHTML=(me().log[k]||[]).map(x=>{const l=LESSONS.find(l=>l.id===x.lesson);return l?`<p>${l.t}: ${x.score}/${x.total} <button onclick="start('${l.id}')">عاود</button></p>`:""}).join("")||"ما كايناش حصة."}
-function road(){const C=["تطوان","الجزيرة الخضراء A1","برشلونة A2","باريس B1","فرانكفورت B2","دورتموند C1","برلين C2"];
- const P=C.map((c,i)=>[i%2?250:70,540-i*85]),a=done(D.u[0]),b=done(D.u[1]),f=Math.min(a,b)/60;
- const x=70+180*Math.min(f,1),y=540-85*Math.min(f,1);
- return `<h1>${t("road")}</h1><div class="card"><svg viewBox="0 0 320 580" width="100%" direction="ltr"><polyline points="${P.join(" ")}" fill="none" stroke="#596273" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${P.join(" ")}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>${C.map((c,i)=>`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="13" fill="var(--ac)"/><text x="${P[i][0]}" y="${P[i][1]+30}" text-anchor="middle" font-size="14" fill="var(--ink)">${c}</text>`).join("")}<text x="${x}" y="${y-8}" font-size="32" text-anchor="middle">🚗</text></svg>
- <p class="mu">${a==b?"راكم بحال بحال، يلا بجوج!":"السيارة كتسنى "+name(a<b?0:1)+" باش تمشيو بجوج."}</p></div>`}
-function start(id){const u=me();
- if(!u.s||id){const l=LESSONS.find(l=>l.id===id)||LESSONS.find(l=>!u.done.includes(l.id))||LESSONS[0];
-  const q=(k,w)=>({k,w:w[0]});
-  const rev=Object.keys(u.srs).filter(w=>u.srs[w][1]<=key()&&allW.some(x=>x[0]===w)).slice(0,6).map(w=>({k:"rev",w}));
-  const steps=[...rev,...l.w.slice(0,3).map(w=>q("learn",w)),...l.w.slice(0,3).map(w=>q("pick",w)),...l.w.slice(3).map(w=>q("learn",w)),...l.w.slice(3).map(w=>q("listen",w)),{k:"talk"},...mix(l.w).slice(0,3).map(w=>q("write",w)),...mix(l.w).map(w=>q("exam",w))];
-  u.s={v:2,id:l.id,i:0,steps,miss:[],ex:[]};save()}
- room()}
-const L=()=>LESSONS.find(l=>l.id===me().s.id),W=w=>allW.find(x=>x[0]===w);
-function say(x){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(x);u.lang="de-DE";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
-function room(){const s=me().s,st=s.steps[s.i];
- app(`<div class="row"><button onclick="show('home')">${t("exit")}</button><span class="mu">⏱ <span id="clock"></span></span></div><div class="bar"><i style="width:${s.i/s.steps.length*100}%"></i></div><p>👨‍🏫 <b id="talk"></b></p><div class="board" id="board"></div><button onclick="report()">⚠️ بلّغ على غلط</button>`);
- clock();if(s.brk>Date.now())return rest();if(!st)return end();
- const w=st.w&&W(st.w),B=(m,h)=>{$("talk").textContent=m;$("board").innerHTML=h};
- const nx=`<button onclick="next()">${t("next")}</button>`,snd=x=>`<button onclick="say('${x.replace(/'/g,"\\'")}')">🔊 ${t("hear")}</button>`;
- if(st.k=="learn")B("سمع وعاود بصوت عالي.",`<div class="de">${w[0]}</div><h2>${w[1]}</h2>${snd(w[0])}<p class="l" style="font-size:19px">${w[2]}</p><p>${w[3]}</p>${snd(w[2])}<br>${nx}`);
- else if(st.k=="talk")B("حوار صغير. سمع ومثلوه.",L().d.map(d=>`<p class="l">${d[0]} ${snd(d[0])}</p><details><summary>الترجمة</summary>${d[1]}</details>`).join("")+nx);
- else if(st.k=="write"||st.k=="rev")B(st.k=="rev"?"مراجعة: عقلتي عليها؟":"دابا كتب.",`<h2>كتب بالألمانية: ${w[1]}</h2><input id="in" class="l" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="de"><button onclick="check($('in').value)">صحح</button><div id="fb"></div>`);
- else{const o=mix([w,...mix(allW.filter(x=>x!==w)).slice(0,2)]),a=st.k!="pick";s.opts=o.map(x=>x[a&&st.k=="exam"?0:1]);
-  B(st.k=="exam"?"امتحان: التصحيح فالأخير.":st.k=="listen"?"سمع واختار المعنى.":"اختار المعنى.",`${st.k=="listen"?snd(w[0]):`<div class="de">${st.k=="exam"?w[1]:w[0]}</div>`}<br>${s.opts.map((x,i)=>`<button class="full" onclick="check(me().s.opts[${i}])"><bdi>${x}</bdi></button>`).join("")}<div id="fb"></div>`)}
+
+function mins(u, from, to) {
+  let n = 0;
+  for (let i = from; i < to; i++) n += (u.time || {})[plus(-i)] || 0;
+  return Math.round(n / 60);
 }
-function check(v){const s=me().s,st=s.steps[s.i],w=W(st.w);if($("fb").textContent)return;
- const typed=st.k=="write"||st.k=="rev",good=typed||st.k=="exam"?w[0]:w[1];
- const norm=x=>x.trim().replace(/[.!?]$/,"").toLowerCase(),ok=norm(v)===norm(good);
- if(!ok&&!s.miss.includes(w[0]))s.miss.push(w[0]);
- if(st.k=="exam"){s.ex.push({ok,w:w[0]});return next()}
- $("fb").innerHTML=`<p>${ok?"✓ برافو!":"✗ الصواب:"} <bdi>${good}</bdi></p>${ok&&typed&&v.trim()!==good?"<p>رد البال للحروف الكبيرة.</p>":""}<button onclick="next()">${t("next")}</button>`}
-function next(){me().s.i++;save();room()}
-function rest(){$("talk").textContent="راحة. شرب شوية ديال الما.";const tick=()=>{if(!$("cd")||!me().s)return;const n=Math.ceil((me().s.brk-Date.now())/1000);if(n<=0){me().s.brk=0;return room()}$("cd").textContent=fmt(n);setTimeout(tick,1000)};
- $("board").innerHTML=`<div class="de" id="cd"></div><button onclick="me().s.brk=0;room()">كمل دابا</button>`;tick()}
-function end(){const u=me(),s=u.s,score=s.ex.filter(x=>x.ok).length;
- if(!s.counted){s.counted=true;if(!u.done.includes(s.id))u.done.push(s.id);
-  L().w.map(w=>w[0]).concat(s.steps.filter(x=>x.k=="rev").map(x=>x.w)).forEach(w=>{const box=s.miss.includes(w)?0:Math.min((u.srs[w]?.[0]??-1)+1,3);u.srs[w]=[box,plus([1,3,7,21][box])]});
-  (u.log[key()]=u.log[key()]||[]).push({lesson:s.id,score,total:s.ex.length});save()}
- const more=LESSONS.some(l=>!u.done.includes(l.id));
- $("talk").textContent=score==s.ex.length?"ممتاز! قربتي لألمانيا.":"مزيان! الغلط كيعلم.";
- $("board").innerHTML=`<h2>${L().t}: ${score}/${s.ex.length}</h2>${s.ex.map(x=>`<div>${x.ok?"✓":"✗"} <bdi>${x.w}</bdi> = ${W(x.w)[1]}</div>`).join("")}<p>للمراجعة: <bdi>${s.miss.join("، ")||"والو"}</bdi></p>${more?`<button onclick="again()">راحة 3 دقايق ومن بعد الدرس الجاي</button>`:"<p>ساليتي دروس هاد الأسبوع 🎉</p>"}<button onclick="me().s=null;save();show('home')">وقف هنا</button>`}
-function again(){me().s=null;start();me().s.brk=Date.now()+180000;save();room()}
-function report(){const s=me().s,st=s.steps[s.i];const n=prompt("شنو الغلط؟");if(n){me().reports.push((st?.w||s.id)+": "+n.replace(/</g,""));save()}}
-const fmt=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
-function clock(){if($("clock"))$("clock").textContent=fmt(me().time[key()]||0)+" / 90:00"}
-setInterval(()=>{if(D.user===null||!$("board")||document.hidden)return;const u=me(),k=key();u.time[k]=(u.time[k]||0)+1;if(u.time[k]%15==0)save();clock()},1000);
+
+function perfCard() {
+  const N = RG === "y" ? 12 : RG === "m" ? 4 : 7;
+  const size = RG === "y" ? 30 : RG === "m" ? 7 : 1;
+  const S = D.u.map(u => [...Array(N)].map((_, i) => mins(u, (N - 1 - i) * size, (N - i) * size)));
+  const max = Math.max(10, ...S.flat());
+  const path = v => v.map((n, i) => {
+    const x = 20 + i * 300 / (N - 1), y = 115 - n / max * 95;
+    if (!i) return `M${x} ${y}`;
+    const px = 20 + (i - 1) * 300 / (N - 1), py = 115 - v[i - 1] / max * 95, c = (px + x) / 2;
+    return `C${c} ${py} ${c} ${y} ${x} ${y}`;
+  }).join("");
+  return `<div class="card">
+    <div class="row"><h2>مبيان الأداء</h2><span class="mu">دقائق الدراسة</span></div>
+    <div class="seg">
+      ${[["w","الأسبوع"],["m","الشهر"],["y","السنة"]].map(([k,n]) => `<button class="${RG===k?"active":""}" onclick="RG='${k}';show('home')">${n}</button>`).join("")}
+    </div>
+    <svg viewBox="0 0 340 135" width="100%" direction="ltr">
+      <path d="${path(S[0])}L320 115L20 115Z" fill="#10B981" opacity=".18"/>
+      <path d="${path(S[1])}" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity=".85"/>
+      <path d="${path(S[0])}" fill="none" stroke="#10B981" stroke-width="3"/>
+      ${S[0].map((n,i) => `<circle cx="${20+i*300/(N-1)}" cy="${115-n/max*95}" r="4" fill="#10B981"/>`).join("")}
+      <text x="20" y="14" font-size="11" fill="var(--mu)">${max} min</text>
+    </svg>
+    <div class="mu"><span style="color:#10B981">● ${esc(name(0))}</span> &nbsp; <span style="color:#38BDF8">● ${esc(name(1))}</span></div>
+  </div>`;
+}
+
+function homeView() {
+  const u = me(), n = doneCount(u), pct = Math.round(n / LESSONS.length * 100);
+  const todayMin = Math.floor((u.time[key()] || 0) / 60);
+  return `<div class="card">
+    <div class="row">
+      <div><h1>مرحبا ${esc(name(0))} 👋</h1><span class="mu">A1 · ${n}/${LESSONS.length} دروس</span></div>
+      <span class="pill">${pct}%</span>
+    </div>
+    <div class="bar"><i style="width:${Math.min(100, todayMin / 90 * 100)}%"></i></div>
+    <div class="mu" style="margin-bottom:10px">⏱ ${todayMin} / 90 دقيقة اليوم</div>
+    <button class="p full" style="padding:15px;font-size:18px" onclick="start()">${u.s ? t("cont") : t("start")} ▶</button>
+  </div>
+  <div class="row">
+    <div class="stat"><b style="font-size:18px">🔥 ${streak()}</b><div class="mu">أيام متتالية</div></div>
+    <div class="stat"><b style="font-size:18px">${Object.keys(u.srs).length}</b><div class="mu">الكلمات</div></div>
+    <div class="stat"><b style="font-size:18px">${due().length}</b><div class="mu">للمراجعة</div></div>
+  </div>
+  <div class="card">
+    <h2>${t("prog")}</h2>
+    ${[0,1].map(i => `<div class="row"><span class="mu">${esc(name(i))}</span><span class="mu">${doneCount(D.u[i])}/${LESSONS.length}</span></div><div class="bar"><i style="width:${doneCount(D.u[i])/LESSONS.length*100}%"></i></div>`).join("")}
+  </div>
+  ${perfCard()}`;
+}
+
+function calView() {
+  const u = me(), now = new Date(), f = new Date(now.getFullYear(), now.getMonth() + CM, 1);
+  const y = f.getFullYear(), m = f.getMonth();
+  let c = "<span></span>".repeat((f.getDay() + 6) % 7);
+  for (let i = 1; i <= new Date(y, m + 1, 0).getDate(); i++) {
+    const d = new Date(y, m, i), k = key(d);
+    const has = (u.log[k] || []).length > 0;
+    const missed = !has && k >= u.since && k < key() && d.getDay() !== u.rest;
+    c += `<button class="${has ? "ok" : missed ? "no" : ""}" onclick="showDay('${k}')">${i}</button>`;
+  }
+  return `<div class="card">
+    <div class="row"><button onclick="CM--;show('cal')">‹</button><b>${m + 1}/${y}</b><button onclick="CM++;show('cal')">›</button></div>
+    <div class="cal" style="margin-top:8px">${c}</div>
+    <div id="day" class="mu" style="margin-top:12px">اضغط على أي يوم لعرض التفاصيل.</div>
+  </div>`;
+}
+
+function showDay(k) {
+  const logs = me().log[k] || [];
+  $("day").innerHTML = logs.length
+    ? logs.map(x => {
+        const l = LESSONS.find(ll => ll.id === x.lesson);
+        return l ? `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(l.t)}: ${x.score}/${x.total}</span><button onclick="start('${esc(l.id)}')">عاود</button></div>` : "";
+      }).join("")
+    : `<p>ما كايناش حصة فهاد اليوم (${esc(k)}).</p>`;
+}
+
+function roadView() {
+  const C = ["تطوان A0","الجزيرة الخضراء A1","برشلونة A2","باريس B1","فرانكفورت B2","دورتموند C1","برلين C2"];
+  const P = C.map((_, i) => [i % 2 ? 245 : 75, 535 - i * 82]);
+  const a = doneCount(D.u[0]), b = doneCount(D.u[1]), f = Math.min(a, b) / Math.max(1, LESSONS.length);
+  const x = 75 + 170 * Math.min(f, 1), y = 535 - 82 * Math.min(f, 1);
+  return `<div class="card">
+    <h2>${t("road")}</h2>
+    <svg viewBox="0 0 320 580" width="100%" direction="ltr">
+      <polyline points="${P.join(" ")}" fill="none" stroke="var(--sf)" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="${P.join(" ")}" fill="none" stroke="var(--ac)" stroke-width="4" stroke-dasharray="10 8"/>
+      ${C.map((c,i) => `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="13" fill="${i<=1?"var(--ac)":"var(--sf)"}" stroke="var(--line)" stroke-width="2"/><text x="${P[i][0]}" y="${P[i][1]+30}" text-anchor="middle" font-size="13" fill="var(--ink)">${c}</text>`).join("")}
+      <text x="${x}" y="${y-8}" font-size="30" text-anchor="middle">🚗</text>
+    </svg>
+    <p class="mu" style="text-align:center">${a === b ? "راكم فـ نفس النقطة، يلا بجوج!" : "السيارة كتسنى " + esc(name(a < b ? 0 : 1)) + " باش تمشيو بجوج."}</p>
+  </div>`;
+}
+
+function wordsView() {
+  setTimeout(() => filterW(QW), 0);
+  return `<div class="card">
+    <input class="full" style="width:100%;margin-bottom:8px" placeholder="🔍 بحث على كلمة..." value="${esc(QW)}" oninput="filterW(this.value)">
+    <div id="wlist">${allW.map((w, i) => `<div class="row" data-s="${esc(normSearch(w[0] + " " + w[1]))}" style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div><b class="l">${esc(w[0])}</b><div class="mu">${esc(w[1])}</div></div>
+      <button onclick="say(allW[${i}][0])">🔊</button>
+    </div>`).join("")}</div>
+  </div>`;
+}
+
+function filterW(v) {
+  QW = v || "";
+  document.querySelectorAll("[data-s]").forEach(r => {
+    r.style.display = r.dataset.s.includes(normSearch(QW)) ? "" : "none";
+  });
+}
+
+function setView(u) {
+  return `<div class="card">
+    <h2>${t("lang")}</h2>
+    <select class="full" onchange="me().lang=this.value;save();show('set')">
+      ${[["da","الدارجة"],["ar","العربية الفصحى"],["de","Deutsch"]].map(([v,n]) => `<option value="${v}" ${(u.lang||"da")===v?"selected":""}>${n}</option>`).join("")}
+    </select>
+    <h2 style="margin-top:12px">${t("rest")}</h2>
+    <select class="full" onchange="me().rest=+this.value;save()">
+      <option value="-1">—</option>
+      ${["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].map((n,i) => `<option value="${i}" ${u.rest===i?"selected":""}>${n}</option>`).join("")}
+    </select>
+    <h2 style="margin-top:12px">${t("rate")}</h2>
+    <div class="seg">
+      ${[[0.65,"بطيء"],[0.85,"عادي"],[1,"سريع"]].map(([r,n]) => `<button class="${(u.rate||0.85)===r?"active":""}" onclick="me().rate=${r};save();show('set');say('Guten Morgen!')">${n}</button>`).join("")}
+    </div>
+    <button class="full" style="margin-top:12px" onclick="theme()">${t("theme")}</button>
+    <button class="full" style="color:var(--no)" onclick="auth.signOut()">${t("out")}</button>
+  </div>
+  <div class="card">
+    <h2>البلاغات على الأخطاء</h2>
+    <div class="mu">${(u.reports || []).map(r => esc(r)).join("<br>") || "والو"}</div>
+  </div>`;
+}
+
+function start(id) {
+  const u = me();
+  if (!u.s || id) {
+    const l = LESSONS.find(ll => ll.id === id) || LESSONS.find(ll => !u.done.includes(ll.id)) || LESSONS[0];
+    const q = (k, w) => ({ k, w: w[0] });
+    const rev = due().slice(0, 6).map(w => ({ k: "rev", w }));
+    const steps = [
+      ...rev,
+      ...l.w.slice(0, 3).map(w => q("learn", w)),
+      ...l.w.slice(0, 3).map(w => q("pick", w)),
+      ...l.w.slice(3).map(w => q("learn", w)),
+      ...l.w.slice(3).map(w => q("listen", w)),
+      { k: "talk" },
+      ...mix(l.w).slice(0, 3).map(w => q("write", w)),
+      ...mix(l.w).map(w => q("exam", w))
+    ];
+    u.s = { v: 2, id: l.id, i: 0, steps, miss: [], ex: [] };
+    save();
+  }
+  room();
+}
+
+const curL = () => LESSONS.find(l => l.id === me().s.id) || LESSONS[0];
+const curW = w => allW.find(x => x[0] === w);
+
+function room() {
+  $("hdr").classList.add("hide");
+  const s = me().s, st = s.steps[s.i];
+  $("app").innerHTML = `<div class="row" style="margin-top:8px">
+    <button onclick="show('home')">${t("exit")}</button>
+    <span class="pill">⏱ <span id="clock">${fmt(me().time[key()] || 0)}</span> / 90:00</span>
+  </div>
+  <div class="bar"><i style="width:${s.i / s.steps.length * 100}%"></i></div>
+  <p style="margin:6px 0">👨‍🏫 <b id="talk"></b></p>
+  <div class="board" id="board"></div>
+  <button class="full" style="margin-top:10px" onclick="openReport()">⚠️ بلّغ على غلط</button>`;
+
+  if (!st) return finishLesson();
+  const w = st.w && curW(st.w);
+  const nx = `<button class="p full" style="margin-top:12px" onclick="nextStep()">${t("next")}</button>`;
+  const setB = (msg, html) => { $("talk").textContent = msg; $("board").innerHTML = html; };
+
+  if (st.k === "learn") {
+    setB("سمع وعاود بصوت عالي.", `
+      <div class="de">${esc(w[0])}</div>
+      <h2>${esc(w[1])}</h2>
+      <button onclick="say(curW(me().s.steps[me().s.i].w)[0])">🔊 ${t("hear")}</button>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,.15);margin:14px 0">
+      <p class="l" style="font-size:18px;text-align:center">${esc(w[2])}</p>
+      <p style="opacity:.85">${esc(w[3])}</p>
+      <button onclick="say(curW(me().s.steps[me().s.i].w)[2])">🔊 ${t("hearS")}</button>
+      ${nx}`);
+  } else if (st.k === "talk") {
+    const d = curL().d;
+    setB("حوار صغير. سمع ومثلوه.", d.map((line, idx) => `
+      <div style="margin:10px 0;padding:8px;background:rgba(255,255,255,.08);border-radius:12px">
+        <p class="l" style="margin:0 0 6px;text-align:center">${esc(line[0])}</p>
+        <button onclick="say(curL().d[${idx}][0])">🔊 ${t("hearS")}</button>
+        <details style="margin-top:6px"><summary>الترجمة</summary>${esc(line[1])}</details>
+      </div>`).join("") + nx);
+  } else if (st.k === "write" || st.k === "rev") {
+    setB(st.k === "rev" ? "مراجعة: عقلتي عليها؟" : "دابا كتب بالألمانية.", `
+      <h2>${esc(w[1])}</h2>
+      <input id="in" class="l" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="de" placeholder="اكتب هنا...">
+      <button class="p full" onclick="checkAns($('in').value)">صحح</button>
+      <div id="fb"></div>`);
+  } else {
+    const opts = mix([w, ...mix(allW.filter(x => x !== w)).slice(0, 2)]);
+    const isDeAns = st.k === "exam";
+    s.opts = opts.map(x => x[isDeAns ? 0 : 1]);
+    setB(st.k === "exam" ? "امتحان: التصحيح فالأخير." : st.k === "listen" ? "سمع واختار المعنى." : "اختار المعنى.", `
+      ${st.k === "listen" ? `<button onclick="say(curW(me().s.steps[me().s.i].w)[0])">🔊 ${t("hear")}</button>` : `<div class="de">${esc(isDeAns ? w[1] : w[0])}</div>`}
+      <div style="margin-top:10px">${s.opts.map((x, i) => `<button class="full" onclick="checkAns(me().s.opts[${i}])">${esc(x)}</button>`).join("")}</div>
+      <div id="fb"></div>`);
+  }
+}
+
+function checkAns(val) {
+  const s = me().s, st = s.steps[s.i], w = curW(st.w);
+  if ($("fb") && $("fb").textContent) return;
+  const typed = st.k === "write" || st.k === "rev";
+  const good = typed || st.k === "exam" ? w[0] : w[1];
+  const ok = typed ? normDe(val) === normDe(good) : String(val).trim() === String(good).trim();
+  if (!ok && !s.miss.includes(w[0])) s.miss.push(w[0]);
+  if (st.k === "exam") { s.ex.push({ ok, w: w[0] }); return nextStep(); }
+  $("fb").innerHTML = `<p style="margin-top:10px;font-weight:800">${ok ? "✓ برافو!" : "✗ الصواب:"} ${esc(good)}</p>
+    ${ok && typed && val.trim() !== good ? "<p style='font-size:13px'>رد البال للحروف الكبيرة (Großschreibung).</p>" : ""}
+    <button class="p full" onclick="nextStep()">${t("next")}</button>`;
+}
+
+function nextStep() { me().s.i++; save(); room(); }
+
+function finishLesson() {
+  const u = me(), s = u.s, score = s.ex.filter(x => x.ok).length;
+  if (!s.counted) {
+    s.counted = true;
+    if (!u.done.includes(s.id)) u.done.push(s.id);
+    curL().w.map(w => w[0]).concat(s.steps.filter(x => x.k === "rev").map(x => x.w)).forEach(w => {
+      const box = s.miss.includes(w) ? 0 : Math.min(((u.srs[w] && u.srs[w][0]) ?? -1) + 1, 3);
+      u.srs[w] = [box, plus([1, 3, 7, 21][box])];
+    });
+    (u.log[key()] = u.log[key()] || []).push({ lesson: s.id, score, total: s.ex.length, miss: s.miss });
+    save();
+  }
+  $("talk").textContent = score === s.ex.length ? "ممتاز! قربتي لألمانيا." : "مزيان! الغلط كيعلم.";
+  $("board").innerHTML = `<h2>${esc(curL().t)}: ${score}/${s.ex.length}</h2>
+    ${s.ex.map(x => `<div>${x.ok ? "✓" : "✗"} <bdi>${esc(x.w)}</bdi> = ${esc(curW(x.w)[1])}</div>`).join("")}
+    <p style="margin-top:10px">للمراجعة: ${esc(s.miss.join("، ") || "والو")}</p>
+    <button class="p full" onclick="me().s=null;save();show('home')">رجع للرئيسية</button>`;
+}
+
+function openReport() {
+  $("modal-root").innerHTML = `<div class="modal" onclick="if(event.target===this)$('modal-root').innerHTML=''">
+    <div class="card">
+      <h2>بلّغ على غلط</h2>
+      <textarea id="rep-txt" class="full" style="width:100%;min-height:90px" placeholder="شنو الغلط اللي بان ليك؟"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="full" onclick="$('modal-root').innerHTML=''">إلغاء</button>
+        <button class="p full" onclick="submitReport()">إرسال</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function submitReport() {
+  const txt = ($("rep-txt").value || "").trim();
+  if (txt) {
+    const s = me().s, st = s && s.steps[s.i];
+    me().reports.push(((st && st.w) || (s && s.id) || "عام") + ": " + txt);
+    save();
+  }
+  $("modal-root").innerHTML = "";
+}
+
+setInterval(() => {
+  if (D.user === null || !$("board") || document.hidden) return;
+  const u = me(), k = key();
+  u.time[k] = (u.time[k] || 0) + 1;
+  if (u.time[k] % 15 === 0) save();
+  if ($("clock")) $("clock").textContent = fmt(u.time[k]);
+}, 1000);
 </script>
-<script src="more.js"></script>
-<script src="grammar.js"></script>
-<script src="extra.js"></script>
-<script src="en.js"></script>
-<script src="ar.js"></script>
-<script src="guide.js"></script>
-<script src="session.js"></script>
-<script src="design.js"></script>
 </body>
 </html>
