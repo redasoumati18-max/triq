@@ -7,22 +7,22 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="الطريق إلى ألمانيا">
-<meta name="theme-color" content="#10B981">
+<meta name="theme-color" content="#DD0000">
 <style>
 :root{
-  --bg:#F4F7F6;--card:#FFFFFF;--sf:#EEF2F1;--ink:#0F172A;--mu:#64748B;
-  --ac:#10B981;--ac2:#059669;--line:#DCE5E2;--ok:#10B981;--no:#F43F5E;--warn:#F59E0B;
+  --bg:#F7F6F2;--card:#FFFFFF;--sf:#EFECE6;--ink:#111111;--mu:#5C5C5C;
+  --ac:#DD0000;--ac2:#A80000;--gold:#FFCE00;--gold2:#D9A400;--line:#DEDAD0;--ok:#D9A400;--no:#B91C1C;--warn:#FFCE00;
 }
 [data-theme="dark"]{
-  --bg:#0B1120;--card:#131C31;--sf:#1E293B;--ink:#F8FAFC;--mu:#94A3B8;
-  --ac:#10B981;--ac2:#059669;--line:#263349;--ok:#10B981;--no:#F43F5E;--warn:#F59E0B;
+  --bg:#0D0D0F;--card:#16161A;--sf:#212126;--ink:#F5F5F5;--mu:#A1A1AA;
+  --ac:#DD0000;--ac2:#990000;--gold:#FFCE00;--gold2:#D9A400;--line:#2E2E36;--ok:#FFCE00;--no:#EF4444;--warn:#FFCE00;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding:0 0 36px;line-height:1.5}
 #hdr{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;max-width:520px;margin:auto}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:8px}
-.badge{background:linear-gradient(135deg,#34D399,#059669);color:#fff;font-weight:900;border-radius:12px;padding:7px 10px;font-size:14px}
+.badge{background:linear-gradient(180deg,#000000 0 33%,#DD0000 33% 66%,#FFCE00 66% 100%);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);font-weight:900;border-radius:12px;padding:7px 10px;font-size:14px;border:1px solid var(--line)}
 nav{display:flex;gap:4px;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:10px}
 nav button{flex:1;border:0;margin:0;padding:8px 2px;font-size:12px;font-weight:800;background:transparent;color:var(--mu);border-radius:10px;cursor:pointer}
 nav button.active{background:var(--ac);color:#fff}
@@ -31,19 +31,19 @@ main{max-width:520px;margin:auto;padding:12px 14px 20px}
 h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
 button,input,select,textarea{font:inherit;border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
 button{margin:3px 0;cursor:pointer;font-weight:700}
-.p{background:linear-gradient(#34D399,#10B981);border-color:var(--ac2);color:#fff;font-weight:900;box-shadow:0 3px 0 var(--ac2)}
+.p{background:linear-gradient(#E60000,#B30000);border-color:var(--ac2);color:#fff;font-weight:900;box-shadow:0 3px 0 var(--ac2)}
 .p:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ac2)}
 .full{display:block;width:100%}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .row>.stat{flex:1;text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:10px 6px}
 .bar{height:9px;background:var(--sf);border-radius:9px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#10B981,#34D399);transition:width .3s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#DD0000,#FFCE00);transition:width .3s}
 .pill{background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
 .seg{display:flex;gap:4px;margin:6px 0}.seg button{flex:1;padding:7px;font-size:12px}
 .seg button.active{background:var(--ac);border-color:var(--ac2);color:#fff}
-.board{background:#16302B;color:#F3F7F0;border:5px solid #263349;border-radius:18px;padding:18px;text-align:center;min-height:280px}
+.board{background:#18181B;color:#F5F5F5;border:5px solid #FFCE00;border-radius:18px;padding:18px;text-align:center;min-height:280px}
 .board button{background:#F3F7F0;color:#0F172A;border-color:#CBD5E1}
-.board button.p{background:linear-gradient(#34D399,#10B981);color:#fff;border-color:#059669}
+.board button.p{background:linear-gradient(#FFCE00,#E5B700);color:#111111;border-color:#B38E00}
 .board input{width:100%;background:#fff;color:#0F172A;text-align:center;margin:8px 0}
 .de{font-size:28px;font-weight:800;direction:ltr;margin:6px 0}
 .l{direction:ltr;text-align:left}
@@ -55,13 +55,13 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal>.card{width:100%;max-width:420px;margin:0}
 
-.door-overlay{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at center,#1d2d2a 0%,#070b14 82%);perspective:1300px;opacity:1;transition:opacity .5s ease}
+.door-overlay{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at center,#241515 0%,#09090b 82%);perspective:1300px;opacity:1;transition:opacity .5s ease}
 .door-overlay.off{opacity:0;pointer-events:none}
 .knock-hint{font-size:18px;font-weight:900;color:#FDE68A;min-height:26px;transition:transform .12s ease}
 .knock-hint.pulse{transform:scale(1.16)}
-.door-frame{width:240px;height:360px;position:relative;border:12px solid #2c1a10;border-radius:18px 18px 6px 6px;background:#111d1a;box-shadow:0 28px 70px rgba(0,0,0,.78)}
-.classroom-inside{position:absolute;inset:0;border-radius:6px;background:radial-gradient(circle at 50% 45%,rgba(52,211,153,.32),#0f241f 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
-.welcome-banner{background:rgba(16,185,129,.22);border:1.5px solid rgba(52,211,153,.65);color:#ECFDF5;padding:10px 16px;border-radius:14px;font-size:18px;font-weight:900;opacity:0;transform:translateY(12px) scale(.94);transition:all .55s ease}
+.door-frame{width:240px;height:360px;position:relative;border:12px solid #2c1a10;border-radius:18px 18px 6px 6px;background:#141416;box-shadow:0 28px 70px rgba(0,0,0,.85)}
+.classroom-inside{position:absolute;inset:0;border-radius:6px;background:radial-gradient(circle at 50% 45%,rgba(255,206,0,.22),#141416 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
+.welcome-banner{background:rgba(221,0,0,.28);border:1.5px solid rgba(255,206,0,.8);color:#FEF3C7;padding:10px 16px;border-radius:14px;font-size:18px;font-weight:900;opacity:0;transform:translateY(12px) scale(.94);transition:all .55s ease}
 .door-overlay.open .welcome-banner{opacity:1;transform:translateY(0) scale(1)}
 .door-panel{position:absolute;inset:0;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 9px),linear-gradient(155deg,#8c5a35 0%,#6f4324 52%,#563119 100%);border:2px solid #3f2413;transform-origin:right center;transform:rotateY(0deg);transition:transform 1.35s cubic-bezier(.22,.78,.24,1);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18px 20px}
 .door-overlay.open .door-panel{transform:rotateY(-108deg)}
@@ -284,13 +284,13 @@ function perfCard() {
       ${[["w","الأسبوع"],["m","الشهر"],["y","السنة"]].map(([k,n]) => `<button class="${RG===k?"active":""}" onclick="RG='${k}';show('home')">${n}</button>`).join("")}
     </div>
     <svg viewBox="0 0 340 135" width="100%" direction="ltr">
-      <path d="${path(S[0])}L320 115L20 115Z" fill="#10B981" opacity=".18"/>
-      <path d="${path(S[1])}" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity=".85"/>
-      <path d="${path(S[0])}" fill="none" stroke="#10B981" stroke-width="3"/>
-      ${S[0].map((n,i) => `<circle cx="${20+i*300/(N-1)}" cy="${115-n/max*95}" r="4" fill="#10B981"/>`).join("")}
+      <path d="${path(S[0])}L320 115L20 115Z" fill="#DD0000" opacity=".20"/>
+      <path d="${path(S[1])}" fill="none" stroke="#FFCE00" stroke-width="2.5" opacity=".85"/>
+      <path d="${path(S[0])}" fill="none" stroke="#DD0000" stroke-width="3"/>
+      ${S[0].map((n,i) => `<circle cx="${20+i*300/(N-1)}" cy="${115-n/max*95}" r="4" fill="#DD0000"/>`).join("")}
       <text x="20" y="14" font-size="11" fill="var(--mu)">${max} min</text>
     </svg>
-    <div class="mu"><span style="color:#10B981">● ${esc(name(0))}</span> &nbsp; <span style="color:#38BDF8">● ${esc(name(1))}</span></div>
+    <div class="mu"><span style="color:#DD0000">● ${esc(name(0))}</span> &nbsp; <span style="color:#FFCE00">● ${esc(name(1))}</span></div>
   </div>`;
 }
 
