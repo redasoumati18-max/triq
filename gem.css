@@ -1,4 +1,3 @@
-
 :root{
   --bg:#F7F6F2;--card:#FFFFFF;--sf:#EFECE6;--ink:#111111;--mu:#5C5C5C;
   --ac:#DD0000;--ac2:#A80000;--gold:#FFCE00;--gold2:#D9A400;--line:#DEDAD0;--ok:#D9A400;--no:#B91C1C;--warn:#FFCE00;
@@ -74,3 +73,10 @@ button{margin:3px 0;cursor:pointer;font-weight:700}
 
 #app nav{display:none}.row>.card{flex:1;text-align:center;margin:4px 0}.cal button{padding:6px 0}.seg button.p{color:#fff}.lock #hdr{display:none}
 #hdr nav{position:static;padding-bottom:4px;border:1px solid var(--line)}body{padding:0 0 30px}
+
+.vid-box{display:grid;gap:8px;margin-top:10px}
+.vid-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vid-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 12px;border-radius:12px;text-decoration:none;font-weight:800;font-size:13px;border:1px solid var(--line);background:var(--sf);color:var(--ink);transition:transform .12s ease,border-color .15s ease}
+.vid-btn:active{transform:translateY(1px)}
+.vid-btn.yt{background:rgba(221,0,0,.14);border-color:rgba(221,0,0,.55);color:#fff}
+.vid-btn.dw{background:rgba(255,206,0,.14);border-color:rgba(255,206,0,.55);color:var(--ink)}
