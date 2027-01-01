@@ -1,4 +1,4 @@
-if(navigator.serviceWorker)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.open("triq")).then(c=>c.addAll(["./","config.js","lessons.js","more.js","grammar.js","extra.js","en.js","ar.js","guide.js","session.js","design.js","gem.js","gem.css","a1b.js","v5.js","manifest.json","icon.png",...[...document.scripts].map(s=>s.src).filter(s=>s.includes("gstatic"))])).catch(()=>{});
+if(navigator.serviceWorker)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.open("triq")).then(c=>c.addAll(["./","config.js","lessons.js","more.js","grammar.js","extra.js","en.js","ar.js","guide.js","session.js","design.js","gem.js","gem.css","a1b.js","a1c.js","nw.js","v5.js","manifest.json","icon.png",...[...document.scripts].map(s=>s.src).filter(s=>s.includes("gstatic"))])).catch(()=>{});
 TR.push(...`الإحصائيات|الإحصائيات|Statistics|Statistik
 الامتحانات|الامتحانات|Exams|Prüfungen
 الحياة فألمانيا|الحياة في ألمانيا|Life in Germany|Alltag in Deutschland`.split("\n").map(r=>r.split("|")));
